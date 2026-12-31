@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lezioni di acquerello</title>
-<meta name="claude:search" content="App con videolezioni gratuite di acquerello in italiano, ordinate in otto tappe dai materiali alle tecniche avanzate. Si sceglie una tappa toccando un colore della scatola, si apre il video su YouTube e si segna come visto; i video sono raccolti anche per insegnante. Blu cobalto con una scatola di acquerelli. Altri nomi: corso di acquerello, videocorso.">
+<meta name="claude:search" content="App con videolezioni gratuite di acquerello in italiano, ordinate in otto tappe dai materiali alle tecniche avanzate. Si sceglie una tappa toccando un colore della scatola, si guarda il video e lo si segna come visto; i video sono raccolti anche per insegnante. Blu cobalto con una scatola di acquerelli. Altri nomi: corso di acquerello, videocorso.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1f3fae">
 <meta name="apple-mobile-web-app-title" content="Acquerello">
@@ -76,8 +76,21 @@ footer{margin-top:44px;color:var(--soft);font-size:16px}
 <section id="v-insegnanti" hidden><h2>Scegli chi seguire</h2><p>Se ti trovi bene con qualcuno, continua con le sue lezioni: sono in ordine, dalle più semplici.</p><div id="tl" style="margin-top:20px"></div></section>
 <section id="v-cerca" hidden><input id="q" type="search" placeholder="Cerca: fiori, mare, ombre…" aria-label="Cerca un video"><p id="qn" style="margin-top:14px;color:var(--soft)" aria-live="polite"></p><ul id="ql"></ul></section>
 <section id="v-preferiti" hidden><h2>I tuoi preferiti</h2><p id="fn"></p><ul id="fl"></ul></section>
-<footer>I video sono gratuiti, appartengono ai loro autori e si aprono su YouTube. Alcuni autori propongono anche corsi a pagamento, che qui non servono. Video visti e preferiti restano memorizzati solo su questo dispositivo.</footer>
+<footer>I video sono gratuiti, appartengono ai loro autori e provengono da YouTube. Alcuni autori propongono anche corsi a pagamento, che qui non servono. Video visti e preferiti restano memorizzati solo su questo dispositivo.</footer>
 </main>
+<style>
+dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
+#pl{max-width:1000px;margin:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 0 32px}
+#px{min-height:48px;margin:0 12px 10px;padding:0 18px;border:2px solid var(--line);border-radius:24px;background:none;font-weight:700}
+#pf{aspect-ratio:16/9;background:#000}#pf iframe{display:block;width:100%;height:100%;border:0}
+#pb{padding:20px}#pb h2{margin:0;font-size:27px}#pb p{margin-top:6px;color:var(--soft)}
+#pb .big{display:block;width:100%;margin-top:14px}#ps{background:none;border:2px solid var(--act);color:var(--act)}
+#pb a{display:inline-block;margin-top:20px;padding:8px 0;font-size:16px;color:var(--soft)}
+#pe{margin-top:14px;padding:14px 18px;border-radius:14px;background:light-dark(#fff0c2,#3b3317)}
+</style>
+<dialog id="play" aria-labelledby="pt"><div id="pl"><button id="px">← Torna alle lezioni</button><div id="pf"></div>
+<div id="pb"><h2 id="pt" tabindex="-1"></h2><p id="pn"></p><div id="pe" role="status" hidden>Questo video non si può vedere dentro l'app. Passa al prossimo oppure aprilo con il link qui sotto.</div>
+<button class="big" id="ps"></button><button class="big" id="pg"></button><a id="po" target="_blank" rel="noopener">Il video non parte? Aprilo su YouTube</a></div></div></dialog>
 <nav aria-label="Sezioni"><div>
 <a href="#percorso"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9c-2 2-6 1-7 1 0-1-1-5 1-7zM12 6l6 6"/></svg>Percorso</a>
 <a href="#insegnanti"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Insegnanti</a>
@@ -201,7 +214,7 @@ const V=[
 [8,'21BcOvYJUuo','Un ritratto maschile','In pochi passaggi',H],
 [8,'eSKFL6qC-Vk','Dipingere un volto','Tutti i passaggi, lezione 6'],
 [8,'JUuyI5FwZDI','Dipingere volti','Dimostrazione','Andrea Mancini']];
-const T=[[F,'https://www.youtube.com/channel/UCGfdHcCgzfsCqGk20IRF4ew'],[D,'https://www.youtube.com/@DavideSiddi'],[C,'https://www.youtube.com/@Viaggionellacquerello'],[A,'https://www.youtube.com/playlist?list=PLy0HGo5jjb9QcIn30ei2YCPr00fK9lNeg'],[H,'https://www.youtube.com/playlist?list=PLGBjd18j33iXR17HKdvN6P5jiuczvFCBQ'],[M,'https://www.youtube.com/channel/UCt7MNfQKim_kIY3o90GCxvQ/videos'],[E,'']];
+const T=[[F,'https://www.youtube.com/playlist?list=UUGfdHcCgzfsCqGk20IRF4ew'],[D,'https://www.youtube.com/playlist?list=PLQ9f6bsz871m9qvWZjy-DlhuD71xJ5lxZ'],[C,'https://www.youtube.com/playlist?list=UUT-a-eei6ZzK_XvEIf4nVHQ'],[A,'https://www.youtube.com/playlist?list=PLy0HGo5jjb9QcIn30ei2YCPr00fK9lNeg'],[H,'https://www.youtube.com/playlist?list=PLGBjd18j33iXR17HKdvN6P5jiuczvFCBQ'],[M,'https://www.youtube.com/playlist?list=UUt7MNfQKim_kIY3o90GCxvQ'],[E,'']];
 const $=i=>document.getElementById(i),url=i=>'https://www.youtube.com/watch?v='+i,all=(s,f)=>document.querySelectorAll(s).forEach(f);
 const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch{return[]}};
 const L={seen:load('acquerello-visti'),fav:load('acquerello-preferiti')},key={seen:'acquerello-visti',fav:'acquerello-preferiti'};
@@ -210,7 +223,7 @@ const HE='<svg viewBox="0 0 24 24"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 
 const row=(v,who)=>`<li data-i="${v[1]}"><a href="${url(v[1])}" target="_blank" rel="noopener"><b>${v[2]}</b><span>${who&&v[4]?v[4]+'. ':''}${v[3]}</span></a><button class="fav" data-k="fav" aria-label="Preferito: ${v[2]}">${HE}</button><button class="seen" data-k="seen" aria-label="Visto: ${v[2]}">${CK}</button></li>`;
 const first=V.find(v=>!has('seen',v[1]));let cur=first?first[0]:1;
 $('tin').innerHTML=S.map((s,n)=>`<button data-n="${n+1}" style="--c:${s[4]}"><i></i><u></u><span>${s[0]}</span></button>`).join('');
-const main=T.map(t=>t[0]),grp=(n,a,u,sub)=>`<details><summary>${n}<small>${a.length} video${sub}</small></summary><ul>${a.map(v=>row(v,!u&&sub)).join('')}</ul>${u?`<a href="${u}" target="_blank" rel="noopener">Altri suoi video su YouTube</a>`:''}</details>`;
+const main=T.map(t=>t[0]),grp=(n,a,u,sub)=>`<details><summary>${n}<small>${a.length} video${sub}</small></summary><ul>${a.map(v=>row(v,!u&&sub)).join('')}</ul>${u?`<a href="${u}" target="_blank" rel="noopener">Guarda altri suoi video</a>`:''}</details>`;
 $('tl').innerHTML=T.map(([n,u])=>grp(n,V.filter(v=>v[4]===n),u,'')).join('')+grp('Altri insegnanti',V.filter(v=>!main.includes(v[4])),'',' di autori diversi');
 const marks=()=>all('li[data-i]',l=>{const i=l.dataset.i;l.classList.toggle('ok',has('seen',i));l.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',has(b.dataset.k,i)))});
 const draw=()=>{
@@ -235,6 +248,30 @@ document.querySelector('main').addEventListener('click',e=>{const b=e.target.clo
  L[k]=has(k,i)?L[k].filter(x=>x!==i):[...L[k],i];try{localStorage.setItem(key[k],JSON.stringify(L[k]))}catch{}draw();document.querySelector(`#${box||'x'} li[data-i="${i}"] .${k}`)?.focus({preventScroll:true})});
 $('q').oninput=find;addEventListener('hashchange',tab);
 find();draw();tab();
+// Lettore interno: YouTube si puo incorporare solo dove l'app ha un indirizzo proprio
+if(/\.github\.io$|^localhost$/.test(location.hostname)){
+ const d=$('play');let now=null,nx=null;
+ const lab=()=>{const o=now&&has('seen',now[1]);$('ps').textContent=o?'Visto ✓':'Segna come visto'};
+ const show=(v,list,name)=>{now=v;$('pe').hidden=true;
+  const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v?v[2]:name;
+  const q='rel=0&playsinline=1&autoplay=1&hl=it&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  f.src='https://www.youtube-nocookie.com/embed/'+(v?v[1]+'?':'videoseries?list='+list+'&')+q;
+  f.onload=()=>f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'https://www.youtube-nocookie.com');
+  $('pf').replaceChildren(f);
+  $('pt').textContent=v?v[2]:name;$('pn').textContent=v?(v[4]?v[4]+'. ':'')+v[3]:'Scorri tra i video con i tasti avanti e indietro del lettore.';
+  $('po').href=v?url(v[1]):'https://www.youtube.com/playlist?list='+list;
+  nx=v?V[V.indexOf(v)+1]:null;$('ps').hidden=!v;$('pg').hidden=!nx;if(nx)$('pg').textContent='Prossimo: '+nx[2];lab();
+  if(!d.open){d.showModal();document.body.style.overflow='hidden';history.pushState({play:1},'')}
+  d.scrollTop=0;$('pt').focus({preventScroll:true})};
+ const shut=()=>{if(!d.open)return;$('pf').replaceChildren();d.close();document.body.style.overflow='';now=null};
+ addEventListener('popstate',shut);d.addEventListener('cancel',e=>{e.preventDefault();history.back()});$('px').onclick=()=>history.back();
+ $('pg').onclick=()=>show(nx);
+ $('ps').onclick=()=>{const i=now[1];L.seen=has('seen',i)?L.seen.filter(x=>x!==i):[...L.seen,i];try{localStorage.setItem(key.seen,JSON.stringify(L.seen))}catch{}draw();lab()};
+ addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)||e.source!==$('pf').firstChild?.contentWindow)return;let m;try{m=JSON.parse(e.data)}catch{return}
+  if(m.event==='onError')$('pe').hidden=false});
+ document.addEventListener('click',e=>{const a=e.target.closest('main a[href^="https://www.youtube.com/"]');if(!a||e.ctrlKey||e.metaKey)return;const u=new URL(a.href),v=V.find(x=>x[1]===u.searchParams.get('v')),l=u.searchParams.get('list');
+  if(!v&&!l)return;e.preventDefault();v?show(v):show(null,l,a.closest('details').querySelector('summary').firstChild.textContent)});
+}
 // Installazione: solo dove l'app ha un indirizzo proprio
 if(/\.github\.io$|^localhost$/.test(location.hostname)){
  const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.append(m);

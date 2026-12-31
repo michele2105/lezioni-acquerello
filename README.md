@@ -1,7 +1,7 @@
 # Lezioni di acquerello
 
 Percorso in otto tappe con videolezioni gratuite in italiano, pubblicate su YouTube dai rispettivi autori.
-L'app non contiene i video: apre i link su YouTube.
+I video si guardano dentro l'app con il lettore incorporato di YouTube; se un autore non lo permette, c'è il link.
 
 - `index.html`: tutta l'app. L'elenco dei video è nell'array `V`: `[tappa, id YouTube, titolo, nota, autore]`.
 - `manifest.webmanifest`, `sw.js`, `icon-*.png`: installazione sul telefono con icona propria.
