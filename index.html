@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lezioni di acquerello</title>
-<meta name="claude:search" content="App con oltre cento videolezioni gratuite di acquerello in italiano, ordinate per tecnica, dalle stesure alla pittura in negativo. Si tocca un colore della scatola per aprire una tecnica, si legge la spiegazione breve e si guardano le lezioni; ci sono anche le raccolte per soggetto e per insegnante. Blu cobalto con una scatola di acquerelli. Altri nomi: corso di acquerello, videocorso.">
+<meta name="claude:search" content="App con oltre cento videolezioni gratuite di acquerello, quasi tutte in italiano. Si sceglie una tecnica, un soggetto o un insegnante, si tocca un'anteprima e si guarda la lezione; l'app ricorda il punto e i preferiti. Blu cobalto con colori da scatola di acquerelli. Altri nomi: corso di acquerello, videocorso.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1f3fae">
 <meta name="apple-mobile-web-app-title" content="Acquerello">
@@ -11,103 +11,83 @@
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1733);--ink:light-dark(#18244a,#eef1fb);--soft:light-dark(#4a5578,#b9c3e2);--line:light-dark(#d3daeb,#33406e);--blue:#1f3fae;--act:light-dark(#1f3fae,#a9bdff);--on:light-dark(#fff,#0f1733);--red:light-dark(#c62a22,#ff8a78)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1733);--ink:light-dark(#18244a,#eef1fb);--soft:light-dark(#4a5578,#b9c3e2);--line:light-dark(#d3daeb,#33406e);--card:light-dark(#eef2fb,#1a2550);--blue:#1f3fae;--act:light-dark(#1f3fae,#a9bdff);--on:light-dark(#fff,#0f1733);--red:light-dark(#c62a22,#ff8a78);--sun:light-dark(#fff0c2,#3b3317)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;padding-bottom:96px}
-h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}p{margin:0}
-.in{max-width:820px;margin:auto;padding-inline:20px}
-a,button,input{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;padding-bottom:104px}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}h3{font-size:22px;line-height:1.2;margin:32px 0 0}p{margin:0}
+a,button,input{font:inherit;color:inherit;touch-action:manipulation}a{text-decoration:none}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}:focus:not(:focus-visible),[tabindex="-1"]:focus{outline:0}
+.in{max-width:860px;margin:auto;padding-inline:20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{background:var(--blue);color:#fff;padding-block:28px 30px}
-h1{font-size:clamp(33px,8.6vw,48px)}
+header{padding-block:24px;background:var(--band,var(--blue));color:var(--bi,#fff)}
+h1{font-size:clamp(31px,8.4vw,46px)}
 header p{margin-top:8px}
-#tin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;padding:14px;border-radius:20px;background:linear-gradient(#fff,#dfe6f5);box-shadow:0 10px 0 #142c80}
-#tin button{position:relative;aspect-ratio:1/1.02;border:0;border-radius:12px;padding:0;overflow:hidden;background:#c9d2e6;box-shadow:inset 0 3px 7px #18244a66}
-#tin i{position:absolute;inset:6px 6px 30px;border-radius:9px;background:var(--c);opacity:.42}
-#tin u{position:absolute;inset:auto 6px 30px;border-radius:9px;background:var(--c);height:calc((100% - 36px)*var(--f));transition:height .5s}
-#tin span{position:absolute;inset:auto 0 0;padding:6px 2px;background:#fff;color:#18244a;font-size:14px;line-height:1.15;font-weight:700}
-#tin button[aria-pressed=true]{outline:4px solid #18244a}
-@media(min-width:640px){#tin button{aspect-ratio:1.5}}
+#find{display:flex;align-items:center;gap:12px;height:54px;margin-top:18px;padding:0 20px;border-radius:27px;background:#fff;color:#4a5578}
+#find svg{width:24px;height:24px;fill:none;stroke:#1f3fae;stroke-width:2.4;stroke-linecap:round}
+#back{min-height:46px;margin:0 0 16px -4px;padding:0 18px;border:0;border-radius:23px;background:var(--bg);color:var(--ink);font-weight:700}
 </style>
-<header id="top"><div class="in"><h1>Lezioni di acquerello</h1><p id="count"></p>
-<div id="tin" role="group" aria-label="Le tappe del percorso"></div></div></header>
-<main class="in">
+<header><div class="in"><button id="back" hidden>← Indietro</button><h1 id="h" tabindex="-1">Lezioni di acquerello</h1><p id="hp"></p>
+<a id="find" href="#cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>Cerca una lezione</a></div></header>
 <style>
-#next{display:block;margin-top:28px;padding:16px 20px;border-radius:18px;background:var(--act);color:var(--on);text-decoration:none}
-#next b{display:block;font-size:21px;line-height:1.25}
-#inst{margin-top:16px;padding:16px 20px;border:2px solid var(--act);border-radius:18px}
-#inst button{margin-top:10px}
-.big{min-height:52px;padding:8px 22px;border:0;border-radius:26px;background:var(--act);color:var(--on);font-weight:700}
-h2{font-size:30px;margin-top:36px}
-h2+p{margin-top:8px;color:var(--soft)}
-ul{list-style:none;margin:16px 0 0;padding:0}
-li{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
-li a{display:block;padding:9px 0;text-decoration:none}
-li b{display:block;font-size:19px;line-height:1.28}
-li span{display:block;margin-top:3px;color:var(--soft);font-size:16px;line-height:1.35}
-li .min{font-weight:700;color:var(--act)}
-li.ok b{color:var(--soft)}
-li button{width:48px;height:48px;border:0;border-radius:50%;background:none;padding:10px}
-li svg,nav svg{display:block;width:28px;height:28px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
-.seen[aria-pressed=true] svg{fill:var(--act);stroke:var(--act)}.seen[aria-pressed=true] path{stroke:var(--on)}.seen[aria-pressed=false] path{stroke:none}
-#go{margin-top:28px;width:100%}
-h3{font-size:22px;line-height:1.2;margin:30px 0 0}h3+ul{margin-top:10px}
-.line{min-height:48px;padding:8px 20px;border:2px solid var(--act);border-radius:26px;background:none;color:var(--act);font-weight:700}
-#sk{margin-top:16px}#sx{margin-top:22px}
-.tc{margin-top:22px}.tc summary{font-size:19px;padding:14px 0}.tc p{padding:0 0 10px}.tc p:last-child{padding-bottom:18px}
-
-details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{padding:18px 0;cursor:pointer;font-size:21px;font-weight:700}summary small{display:block;font-size:16px;font-weight:400;color:var(--soft)}
-details ul{margin:0}details>a{display:inline-block;padding:12px 0;color:var(--act);font-weight:700}
-#q{width:100%;height:54px;margin-top:28px;padding:0 20px;border:2px solid var(--line);border-radius:27px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.tile{display:flex;flex-direction:column;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--c) 17%,var(--bg))}
+.tile i{display:block;position:relative;height:46px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--c) 58%,var(--bg))}
+.tile i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--f);background:var(--c)}
+.tile b{margin-top:12px;font-size:19px;line-height:1.18}.tile span{margin-top:5px;font-size:16px;line-height:1.3;color:var(--soft)}
+.tile em{margin-top:auto;padding-top:9px;font-style:normal;font-size:15px;font-weight:700}
+.pic{display:block;border-radius:18px;overflow:hidden;background:var(--card)}
+.pic .th{border-radius:0}.pic b{display:block;padding:11px 14px 0;font-size:19px;line-height:1.2}.pic span.n{display:block;padding:3px 14px 13px;font-size:16px;color:var(--soft)}
+.th{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#7fa6e6,#7a4fd0)}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th u{position:absolute;right:6px;bottom:6px;padding:1px 7px;border-radius:7px;background:#000c;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.th s{position:absolute;inset:0;display:grid;place-items:center;background:#0f1733b3;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.th q{position:absolute;inset:auto auto 0 0;height:5px;width:var(--w);background:#ff5a4d;quotes:none}
+.row{display:grid;grid-template-columns:min(40%,210px) minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row b{display:block;font-size:19px;line-height:1.22}.row span.n{display:block;margin-top:4px;font-size:16px;line-height:1.3;color:var(--soft)}
+.row strong{color:var(--act)}
+#next{display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);gap:16px;align-items:center;margin-top:22px;padding:14px;border-radius:20px;background:var(--act);color:var(--on)}
+#next b{display:block;margin-top:3px;font-size:21px;line-height:1.2}
+.big{display:block;width:100%;min-height:54px;margin-top:14px;padding:9px 22px;border:0;border-radius:27px;background:var(--act);color:var(--on);font-weight:700;text-align:center}
+.line{background:none;border:2px solid var(--act);color:var(--act)}
+.note{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--sun)}.note button{margin-top:10px}
+.tip{padding:16px 0;border-bottom:1px solid var(--line)}.tip b.t{font-size:20px}.tip p{margin-top:6px}
+#q{width:100%;height:56px;margin-top:22px;padding:0 20px;border:2px solid var(--act);border-radius:28px;background:var(--bg)}
+footer{margin-top:44px;color:var(--soft);font-size:15px}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:820px;margin:auto}
-nav a{display:grid;justify-items:center;gap:2px;padding:9px 0;font-size:14px;color:var(--soft);text-decoration:none}
-nav a[aria-current]{color:var(--act);font-weight:700}nav a[aria-current] svg{stroke:var(--act)}
-footer{margin-top:44px;color:var(--soft);font-size:16px}
+nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px;margin:auto}
+nav a{display:grid;justify-items:center;gap:3px;padding:10px 0;font-size:15px;color:var(--soft)}
+nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{color:var(--act);font-weight:700}
 </style>
-<section id="v-tecniche">
-<a id="next" target="_blank" rel="noopener"><span id="nl"></span><b id="nt"></b></a>
-<div id="inst" hidden><b>Metti l'app sul telefono</b><p id="how"></p><button class="big" id="add" hidden>Installa</button></div>
-<h2 id="st" tabindex="-1"></h2><p id="sd"></p>
-<div class="tc" id="tc"></div>
-<h3>Da vedere per prime<span id="sm0" style="font-weight:400;color:var(--soft)"></span></h3><ul id="sl"></ul>
-<details id="sx"><summary>Per approfondire<small id="sn"></small></summary><ul id="sm"></ul></details>
-<button class="line" id="sk" style="width:100%"></button><button class="line" id="go"></button>
-</section>
-<section id="v-soggetti" hidden><h2>Lezioni per soggetto</h2><p>Per usare le tecniche su qualcosa che ti piace. In ogni gruppo si va dalle più semplici alle più impegnative.</p><div id="gl" style="margin-top:20px"></div></section>
-<section id="v-insegnanti" hidden><h2>Scegli chi seguire</h2><p>Se ti trovi bene con qualcuno, continua con le sue lezioni.</p><div id="tl" style="margin-top:20px"></div></section>
-<section id="v-cerca" hidden><input id="q" type="search" placeholder="Cerca: velature, sale, mare…" aria-label="Cerca una lezione">
-<div id="fb"><h3>I tuoi preferiti</h3><p id="fn" style="margin-top:6px;color:var(--soft)"></p><ul id="fl"></ul></div>
-<h3 id="qn" aria-live="polite"></h3><ul id="ql"></ul></section>
-<footer>I video sono gratuiti, appartengono ai loro autori e provengono da YouTube. Alcuni autori propongono anche corsi a pagamento, che qui non servono. Video visti e preferiti restano memorizzati solo su questo dispositivo.</footer>
-</main>
+<main class="in"><div id="page"></div>
+<footer>I video sono gratuiti, appartengono ai loro autori e provengono da YouTube. Quello che guardi e i preferiti restano memorizzati solo su questo dispositivo.</footer></main>
 <style>
 dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
-#pl{max-width:1000px;margin:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 0 32px}
-#px{min-height:48px;margin:0 12px 10px;padding:0 18px;border:2px solid var(--line);border-radius:24px;background:none;font-weight:700}
-#pf{aspect-ratio:16/9;background:#000}#pf iframe{display:block;width:100%;height:100%;border:0}
-#pb{padding:20px}#pb h2{margin:0;font-size:27px}#pb p{margin-top:6px;color:var(--soft)}
-#pb .big{display:block;width:100%;margin-top:14px}#ps{background:none;border:2px solid var(--act);color:var(--act)}
-#pb a{display:inline-block;margin-top:20px;padding:8px 0;font-size:16px;color:var(--soft)}
-#pe,#en{margin-top:14px;padding:14px 18px;border-radius:14px;background:light-dark(#fff0c2,#3b3317)}
+#pl{max-width:1000px;margin:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 0 40px}
+#px{min-height:48px;margin:0 12px 10px;padding:0 18px;border:0;border-radius:24px;background:var(--card);font-weight:700}
+#pf{aspect-ratio:16/9;background:#000}#pf iframe,#pf .th{display:block;width:100%;height:100%;border:0;border-radius:0}
+#pb{padding:20px}#pb h2{font-size:27px}#pb>p{margin-top:6px;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .big{padding-inline:10px}
+.two [aria-pressed=true]{background:var(--act);color:var(--on)}
+#po{display:inline-block;margin-top:20px;padding:8px 0;font-size:16px;color:var(--soft);text-decoration:underline}
 </style>
 <dialog id="play" aria-labelledby="pt"><div id="pl"><button id="px">← Torna alle lezioni</button><div id="pf"></div>
-<div id="pb"><h2 id="pt" tabindex="-1"></h2><p id="pn"></p><div id="pe" role="status" hidden>Questo video non si può vedere dentro l'app. Passa al prossimo oppure aprilo con il link qui sotto.</div>
-<div id="en" hidden><b>In inglese.</b> Se senti parlare inglese, tocca la rotellina nel video: se c'è «Traccia audio», scegli italiano. Altrimenti, in «Sottotitoli», scegli la traduzione automatica in italiano.</div>
-<button class="big" id="ps"></button><button class="big" id="pg"></button><a id="po" target="_blank" rel="noopener">Il video non parte? Aprilo su YouTube</a></div></div></dialog>
+<div id="pb"><h2 id="pt" tabindex="-1"></h2><p id="pn"></p>
+<div id="pe" class="note" role="status" hidden>Questo video non si può vedere dentro l'app. Passa al prossimo oppure aprilo con il link qui sotto.</div>
+<div class="two"><button class="big line" id="ph"></button><button class="big line" id="ps"></button></div>
+<button class="big" id="pg"></button>
+<div id="en" class="note" hidden><b>Video in inglese.</b> Se non parla italiano, tocca la rotellina nel video e cerca «Traccia audio». Se non c'è, scegli i sottotitoli tradotti in italiano.</div>
+<a id="po" target="_blank" rel="noopener">Il video non parte? Aprilo su YouTube</a></div></div></dialog>
 <nav aria-label="Sezioni"><div>
 <a href="#tecniche"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9c-2 2-6 1-7 1 0-1-1-5 1-7zM12 6l6 6"/></svg>Tecniche</a>
-<a href="#soggetti"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="2.5"/><path d="M12 6.5c-1-5 5-4 2 1 5-2 5 4 0 3 3 4-3 5-3 0-4 3-6-3-1-3-4-4 1-6 2-1zM12 13v8M12 18c2 0 4-1 4-3"/></svg>Soggetti</a>
+<a href="#soggetti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M4 18l5-6 4 4 3-3 4 5"/></svg>Soggetti</a>
 <a href="#insegnanti"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Insegnanti</a>
-<a href="#cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>Cerca</a>
+<a href="#preferiti"><svg viewBox="0 0 24 24"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg>Preferiti</a>
 </div></nav>
 <script>
 {
@@ -288,98 +268,96 @@ const X=[
 const T=[[F,'https://www.youtube.com/playlist?list=UUGfdHcCgzfsCqGk20IRF4ew'],[D,'https://www.youtube.com/playlist?list=PLQ9f6bsz871m9qvWZjy-DlhuD71xJ5lxZ'],[C,'https://www.youtube.com/playlist?list=UUT-a-eei6ZzK_XvEIf4nVHQ'],[A,'https://www.youtube.com/playlist?list=PLy0HGo5jjb9QcIn30ei2YCPr00fK9lNeg'],[H,'https://www.youtube.com/playlist?list=PLGBjd18j33iXR17HKdvN6P5jiuczvFCBQ'],[M,'https://www.youtube.com/playlist?list=UUt7MNfQKim_kIY3o90GCxvQ'],['Arianna Guadagni','https://www.youtube.com/@AriannaGuadagniFineArt'],['Javid Tabatabaei','https://www.youtube.com/playlist?list=UU4F-nJVFAPqin7QIeCSETSw'],['Joe Cartwright','https://www.youtube.com/playlist?list=PLBs0IBcW14D0_llf08GolfFyC9XDERyvL'],['Shelley Prior','https://www.youtube.com/playlist?list=PLss5CjKoovbLFo0lNTMHiEPl0OLdinV-0']];
 // Articoli da leggere, tradotti da Google
 const tr=p=>'https://www-cecilevidican-com.translate.goog/illustration-blog'+p+'?_x_tr_sl=en&_x_tr_tl=it&_x_tr_hl=it';
-const BLOG=`<details><summary>Cécile Vidican<small>Blog e video, in inglese</small></summary><ul>${[['/watercolor-tips','Risposte ai dubbi dei principianti','Materiali, carta, colori e tecniche'],['/step-by-step-watercolor-painting','Gufi e farfalle passo passo','Articolo con immagini'],['','Tutto il blog','Acquerello, cibo e botanica']].map(b=>`<li style="display:block"><a href="${tr(b[0])}" target="_blank" rel="noopener"><b>${b[1]}</b><span>${b[2]}. Si apre tradotto in italiano</span></a></li>`).join('')}</ul><a href="https://www.youtube.com/playlist?list=UUHz8gn8ddHDVVEy9R6hDQ6g" target="_blank" rel="noopener">Guarda i suoi video</a></details>`;
-const $=i=>document.getElementById(i),url=i=>'https://www.youtube.com/watch?v='+i,all=(s,f)=>document.querySelectorAll(s).forEach(f),N=S.length;
-const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch{return[]}};
-const key={seen:'acquerello-visti',fav:'acquerello-preferiti',skip:'acquerello-sapute'},L=Object.fromEntries(Object.entries(key).map(([k,v])=>[k,load(v)]));
-const has=(k,i)=>L[k].includes(i),get=i=>V.find(v=>v[0]===i),done=a=>a.filter(i=>has('seen',i)).length;
-const flip=(k,i)=>{L[k]=has(k,i)?L[k].filter(x=>x!==i):[...L[k],i];try{localStorage.setItem(key[k],JSON.stringify(L[k]))}catch{}};
-const known=n=>has('skip',S[n-1][0]),fill=n=>known(n)?1:done(S[n-1][4])/S[n-1][4].length,todo=()=>S.findIndex((s,i)=>fill(i+1)<1)+1;
-const HE='<svg viewBox="0 0 24 24"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg>',CK='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12l4 4 6-7"/></svg>';
-// Punto in cui si e fermata, in secondi, per ogni lezione
-let at={};try{at=JSON.parse(localStorage.getItem('acquerello-punto'))||{}}catch{}
-const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),keep=()=>{try{localStorage.setItem('acquerello-punto',JSON.stringify(at))}catch{}};
-const mins=m=>m<60?m+' min':Math.floor(m/60)+' h '+(m%60?m%60+' min':'');
-const row=(v,who)=>`<li data-i="${v[0]}"><a href="${url(v[0])}" target="_blank" rel="noopener"><b>${v[1]}</b><span>${who&&v[3]?v[3]+'. ':''}${v[2]}</span><span class="min" data-m="${mins(v[4])}${v[5]?', in inglese':''}"></span></a><button class="fav" data-k="fav" aria-label="Preferito: ${v[1]}">${HE}</button><button class="seen" data-k="seen" aria-label="Visto: ${v[1]}">${CK}</button></li>`;
-const ids=(a,w)=>a.map(i=>row(get(i),w)).join('');let cur=todo()||N;
-$('tin').innerHTML=S.map((s,n)=>`<button data-n="${n+1}" style="--c:${s[3]}"><i></i><u></u><span>${s[0]}</span></button>`).join('');
-// Ordine unico delle lezioni: prima le tecniche, poi i soggetti
+// Una frase semplice per ogni tecnica, sulla pagina iniziale
+const EASY=['Carta, colori e come tenere il pennello','Colore uniforme, o che schiarisce a poco a poco','Strati trasparenti che danno profondità','Lasciare che il colore si sciolga nell\'acqua','Mescolare senza sporcare','Salvare la luce e rimediare agli errori','Dipingere lo sfondo per far uscire la forma','Sale, alcol, cera e pennello asciutto'];
+const B=[['/watercolor-tips','Risposte ai dubbi dei principianti','Materiali, carta, colori e tecniche'],['/step-by-step-watercolor-painting','Gufi e farfalle passo passo','Articolo con immagini'],['','Tutto il blog','Acquerello, cibo e botanica']];
+const $=i=>document.getElementById(i),url=i=>'https://www.youtube.com/watch?v='+i;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const key={seen:'acquerello-visti',fav:'acquerello-preferiti',skip:'acquerello-sapute'},L={};for(const k in key){const v=load(key[k],[]);L[k]=Array.isArray(v)?v:[]}
+let at=load('acquerello-punto',{})||{},last=load('acquerello-ultimo','');
+const has=(k,i)=>L[k].includes(i),get=i=>V.find(v=>v[0]===i),flip=(k,i)=>{L[k]=has(k,i)?L[k].filter(x=>x!==i):[...L[k],i];save(key[k],L[k])};
+const seen=a=>a.filter(i=>has('seen',i)).length,clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),mins=m=>m<60?m+' min':Math.floor(m/60)+' h '+(m%60?m%60+' min':''),num=n=>n===1?'1 lezione':n+' lezioni';
 const O=[...new Set([...S.flatMap(s=>[...s[4],...s[5]]),...X.flatMap(x=>x[1])])].map(get);
-const main=T.map(t=>t[0]),grp=(n,a,u,sub,w)=>`<details><summary>${n}<small>${a.length} video${sub}</small></summary><ul>${a.map(v=>row(v,w)).join('')}</ul>${u?`<a href="${u}" target="_blank" rel="noopener">Guarda altri suoi video</a>`:''}</details>`;
-$('gl').innerHTML=X.map(x=>grp(x[0],x[1].map(get),'','',1)).join('');
-$('tl').innerHTML=T.map(([n,u])=>grp(n,O.filter(v=>v[3]===n),u,O.some(v=>v[3]===n&&v[5])?', in inglese':'')).join('')+BLOG+grp('Altri insegnanti',O.filter(v=>!main.includes(v[3])),'',' di autori diversi',1);
-const marks=()=>all('li[data-i]',l=>{const i=l.dataset.i,m=l.querySelector('.min');m.textContent=m.dataset.m+(at[i]?', riprendi da '+clock(at[i]):'');l.classList.toggle('ok',has('seen',i));l.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',has(b.dataset.k,i)))});
-const draw=()=>{
- all('#tin button',b=>{const n=+b.dataset.n,q=fill(n);b.setAttribute('aria-pressed',n===cur);b.style.setProperty('--f',q);b.setAttribute('aria-label',`${S[n-1][1]}, ${Math.round(q*100)} per cento`)});
- const d=L.seen.filter(get).length,n=todo(),v=get(n?S[n-1][4].find(i=>!has('seen',i)):S[0][4][0]);
- $('count').textContent=d?`${d===1?'1 lezione vista':d+' lezioni viste'} su ${V.length}`:`${N} tecniche, ${V.length} lezioni gratuite. Tocca un colore.`;
- $('nl').textContent=!n?'Le hai viste tutte! Rivedi':(d?'Prossima lezione: ':'Comincia da qui: ')+S[n-1][0].toLowerCase();$('nt').textContent=v[1];$('next').href=url(v[0]);
- const s=S[cur-1];$('st').textContent=s[1];$('sd').textContent=s[2];
- $('sk').textContent=known(cur)?'La sai già ✓ Tocca per rimetterla':'Questa tecnica la so già';
- $('sl').innerHTML=ids(s[4],1);$('sm0').textContent=', '+mins(s[4].reduce((t,i)=>t+get(i)[4],0))+' in tutto';$('sm').innerHTML=ids(s[5],1);$('sn').textContent=s[5].length===1?'1 altra lezione':`${s[5].length} altre lezioni`;
- $('go').textContent=cur<N?'Prossima tecnica: '+S[cur][1].toLowerCase():'Torna alla prima tecnica';
- const f=O.filter(v=>has('fav',v[0]));$('fn').textContent=f.length?'':'Tocca il cuore accanto a una lezione per ritrovarla qui.';$('fl').innerHTML=f.map(v=>row(v,1)).join('');
- marks();
-};
-const cards=()=>{$('tc').innerHTML=S[cur-1][6].map(c=>`<details><summary>${c[0]}</summary><p><b>Quando:</b> ${c[1].charAt(0).toLowerCase()+c[1].slice(1)}</p><p><b>Come:</b> ${c[2].charAt(0).toLowerCase()+c[2].slice(1)}</p><p><b>Errore comune:</b> ${c[3].charAt(0).toLowerCase()+c[3].slice(1)}</p></details>`).join('')};
+const main=T.map(t=>t[0]),by=n=>O.filter(v=>v[3]===n).map(v=>v[0]),rest=O.filter(v=>!main.includes(v[3])).map(v=>v[0]);
+// Anteprima: se l'immagine non si carica resta lo sfondo colorato
+const th=(i,x='')=>`<span class="th"><img src="https://i.ytimg.com/vi/${i}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${x}</span>`;
+const thumb=v=>th(v[0],`<u>${mins(v[4])}</u>${has('seen',v[0])?'<s>Vista ✓</s>':at[v[0]]?`<q style="--w:${Math.min(96,at[v[0]]/v[4]/.6)}%"></q>`:''}`);
+const row=i=>{const v=get(i);return `<a class="row" data-v="${i}" href="${url(i)}">${thumb(v)}<span><b>${v[1]}</b><span class="n">${v[3]||v[2]}${v[5]?' · in inglese':''}${at[i]&&!has('seen',i)?`<br><strong>Riprendi da ${clock(at[i])}</strong>`:''}</span></span></a>`},rows=a=>`<div class="list">${a.map(row).join('')}</div>`;
+const pic=(h,i,t,n)=>`<a class="pic" href="${h}">${th(i)}<b>${t}</b><span class="n">${n}</span></a>`;
+const known=s=>has('skip',s[0]),share=s=>known(s)?1:seen(s[4])/s[4].length;
+const nextUp=()=>{if(last&&at[last]&&!has('seen',last)&&get(last))return[last,'Riprendi da '+clock(at[last])];const s=S.find(s=>share(s)<1),i=s?s[4].find(i=>!has('seen',i)):S[0][4][0];return[i,s?(L.seen.length?'La prossima lezione':'Comincia da qui'):'Rivedi dall\'inizio']};
+const CAN=/\.github\.io$|^localhost$/.test(location.hostname);let ask=null;const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const inst=()=>!CAN||app||load('acquerello-no-installa',0)?'':`<div class="note"><b>Mettila tra le tue app</b><p>${ask?'Avrai l\'icona accanto alle altre.':/iPhone|iPad/.test(navigator.userAgent)?'In Safari tocca Condividi, poi «Aggiungi alla schermata Home».':'Apri il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home».'}</p>${ask?'<button class="big" data-a="add">Installa</button>':''}<button class="big line" data-a="no">Non mostrare più</button></div>`;
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const W=new Map(O.map(v=>[v[0],plain([v[1],v[2],v[3]||'',v[5]?'inglese':'italiano',...S.filter(s=>[...s[4],...s[5]].includes(v[0])).map(s=>s[1]),...X.filter(x=>x[1].includes(v[0])).map(x=>x[0])].join(' '))]));
-const find=()=>{const w=plain($('q').value).split(/\s+/).filter(Boolean),hit=t=>w.every(x=>t.includes(x)||(x.length>4&&t.includes(x.slice(0,-1)))),r=w.length?O.filter(v=>hit(W.get(v[0]))):O;
- // Se la parola e nelle schede (per esempio "erba") porta anche alla tecnica
- const c=w.length?S.flatMap((s,n)=>s[6].filter(c=>hit(plain(c.slice(0,2).join(' ')))).map(c=>[n+1,c[0],s[1]])):[];
- $('fb').hidden=!!w.length;$('qn').textContent=!w.length?'Tutte le lezioni':r.length||c.length?'Risultati':'Nessun risultato. Prova con una parola più semplice.';
- $('ql').innerHTML=c.map(c=>`<li style="display:block"><a href="#tecniche" data-t="${c[0]}" data-c="${c[1]}"><b>Tecnica: ${c[1].toLowerCase()}</b><span>Spiegazione breve, in ${c[2]}</span></a></li>`).join('')+r.map(v=>row(v,1)).join('');marks()};
-const tab=()=>{const h=location.hash.slice(1),v=['tecniche','soggetti','insegnanti','cerca'].includes(h)?h:'tecniche';
- all('main>section',s=>s.hidden=s.id!=='v-'+v);all('nav a',a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('tin').hidden=v!=='tecniche';scrollTo(0,0)};
-const stage=n=>{cur=n;$('sx').open=false;cards();draw();$('st').scrollIntoView({block:'start'});$('st').focus({preventScroll:true})};
-$('tin').onclick=e=>{const b=e.target.closest('button');if(b)stage(+b.dataset.n)};
-$('go').onclick=()=>stage(cur%N+1);
-$('sk').onclick=()=>{flip('skip',S[cur-1][0]);draw()};
-$('ql').addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(!a)return;e.preventDefault();history.pushState(null,'','#tecniche');tab();stage(+a.dataset.t);[...$('tc').children].forEach(d=>d.open=d.firstChild.textContent===a.dataset.c)});
-document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const k=b.dataset.k,i=b.closest('li').dataset.i,box=b.closest('ul').id;flip(k,i);draw();document.querySelector(`#${box||'x'} li[data-i="${i}"] .${k}`)?.focus({preventScroll:true})});
-$('q').oninput=find;addEventListener('hashchange',tab);
-find();cards();draw();tab();
-// Lettore interno: YouTube si puo incorporare solo dove l'app ha un indirizzo proprio
-if(/\.github\.io$|^localhost$/.test(location.hostname)){
- const d=$('play');let now=null,nx=null,seq=[],hi=0,cap='',HO='';
- const lab=()=>{const o=now&&has('seen',now[0]);$('ps').textContent=o?'Visto ✓':'Segna come visto'};
- const show=(v,list,name)=>{now=v;$('pe').hidden=true;$('en').hidden=v?!v[5]:!/Tabatabaei|Cartwright|Prior|Vidican/.test(name);
-  const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v?v[1]:name;
-  const q='rel=0&playsinline=1&autoplay=1&hl=it&'+(v&&!v[5]?'':'cc_load_policy=1&cc_lang_pref=it&')+'enablejsapi=1&origin='+encodeURIComponent(location.origin);
+let word='';
+const results=()=>{const w=plain(word).split(/\s+/).filter(Boolean);if(!w.length)return '<h3>Prova con</h3><div class="grid">'+['Tramonto','Fiori','Mare','Alberi','Neve','Sale'].map(x=>`<button class="big line" style="margin:0" data-w="${x}">${x}</button>`).join('')+'</div>';
+ const hit=t=>w.every(x=>t.includes(x)||(x.length>4&&t.includes(x.slice(0,-1)))),r=O.filter(v=>hit(W.get(v[0]))),c=S.flatMap((s,n)=>s[6].some(c=>hit(plain(c.slice(0,2).join(' '))))||hit(plain(s[1]))?[n]:[]);
+ return (c.length?'<h3>Tecniche</h3><div class="grid">'+c.map(tile).join('')+'</div>':'')+`<h3>${r.length?num(r.length):'Nessuna lezione trovata'}</h3>`+rows(r.map(v=>v[0]))};
+const tile=n=>{const s=S[n],d=seen(s[4]);return `<a class="tile" href="#t-${n+1}" style="--c:${s[3]};--f:${share(s)*100}%"><i></i><b>${s[1]}</b><span>${EASY[n]}</span><em>${known(s)?'La sai già ✓':d===s[4].length?'Completata ✓':d?`${d} di ${s[4].length} viste`:num(s[4].length+s[5].length)}</em></a>`};
+// Ogni pagina restituisce [titolo, sottotitolo, contenuto, colore]
+const PAGES={
+ tecniche:()=>{const [i,l]=nextUp(),v=get(i);return['Lezioni di acquerello','',`<a id="next" data-v="${i}" href="${url(i)}">${thumb(v)}<span>${l}<b>${v[1]}</b></span></a><h3>Che cosa vuoi imparare?</h3><div class="grid">${S.map((s,n)=>tile(n)).join('')}</div>${inst()}`]},
+ soggetti:()=>['Che cosa vuoi dipingere?','',`<div class="grid">${X.map((x,n)=>pic('#s-'+(n+1),x[1][0],x[0],num(x[1].length))).join('')}</div>`],
+ insegnanti:()=>['Con chi vuoi imparare?','',`<div class="grid">${T.map((t,n)=>{const a=by(t[0]);return pic('#i-'+(n+1),a[Math.min(1,a.length-1)],t[0],num(a.length)+(get(a[0])[5]?', in inglese':''))}).join('')}${pic('#i-blog','FO_l8uxlg-M','Cécile Vidican','Articoli tradotti').replace(/<img.*?>/,'')}${pic('#i-altri',rest[3],'Altri insegnanti',num(rest.length))}</div>`],
+ preferiti:()=>{const f=O.filter(v=>has('fav',v[0])).map(v=>v[0]),m=O.filter(v=>at[v[0]]&&!has('seen',v[0])).map(v=>v[0]);return['Le tue lezioni','',(m.length?'<h3>Da finire</h3>'+rows(m):'')+'<h3>Preferite</h3>'+(f.length?rows(f):'<p style="margin-top:8px;color:var(--soft)">Quando una lezione ti piace, tocca «Preferita» sotto il video: la ritrovi qui.</p>')]},
+ cerca:()=>['Cerca una lezione','',`<input id="q" type="search" placeholder="Per esempio: tramonto" aria-label="Cerca una lezione"><div id="r">${results()}</div>`]};
+const page=h=>{let m;if(m=h.match(/^t-(\d)$/)){const n=+m[1]-1,s=S[n];if(s)return[s[1],s[2],`<h3 style="margin-top:22px">Guarda prima queste</h3>${rows(s[4])}<h3>Poi, se vuoi, continua con</h3>${rows(s[5])}<h3>Spiegate in due righe</h3>${s[6].map(c=>`<div class="tip"><b class="t">${c[0]}</b><p><b>Quando:</b> ${c[1]}</p><p><b>Come:</b> ${c[2]}</p><p><b>Errore comune:</b> ${c[3]}</p></div>`).join('')}<button class="big line" data-a="skip" data-n="${n}" style="margin-top:26px">${known(s)?'La sai già ✓ Tocca per annullare':'Questa tecnica la so già'}</button>${S[n+1]?`<a class="big" href="#t-${n+2}">Prossima: ${S[n+1][1].toLowerCase()}</a>`:''}`,s[3]]}
+ if((m=h.match(/^s-(\d+)$/))&&X[m[1]-1]){const x=X[m[1]-1];return[x[0],'Dalle più semplici alle più impegnative.',rows(x[1])]}
+ if(h==='i-altri')return['Altri insegnanti','',rows(rest)];
+ if(h==='i-blog')return['Cécile Vidican','Illustratrice di cibo e piante. Gli articoli si aprono tradotti in italiano.',B.map(b=>`<a class="tip" style="display:block" href="${tr(b[0])}" target="_blank" rel="noopener"><b class="t">${b[1]}</b><p>${b[2]}</p></a>`).join('')+`<a class="big" data-l="UUHz8gn8ddHDVVEy9R6hDQ6g" data-t="Cécile Vidican" href="https://www.youtube.com/playlist?list=UUHz8gn8ddHDVVEy9R6hDQ6g">Guarda i suoi video</a>`];
+ if((m=h.match(/^i-(\d+)$/))&&T[m[1]-1]){const t=T[m[1]-1],l=(t[1].match(/list=([\w-]+)/)||[])[1];return[t[0],'',rows(by(t[0]))+(t[1]?`<a class="big" ${l?`data-l="${l}"`:'target="_blank" rel="noopener"'} data-t="${t[0]}" href="${t[1]}">Guarda altri suoi video</a>`:'')]}
+ return null};
+const pos={};let here='';
+const draw=()=>{let h=location.hash.slice(1)||'tecniche';let p=PAGES[h]?.()||page(h);if(!p){h='tecniche';p=PAGES[h]()}
+ const sub=!PAGES[h]||h==='cerca',tab=h[1]==='-'?{t:'tecniche',s:'soggetti',i:'insegnanti'}[h[0]]:h;
+ $('h').textContent=p[0];$('hp').textContent=p[1];$('hp').hidden=!p[1];$('back').hidden=!sub;$('find').hidden=h!=='tecniche';$('page').innerHTML=p[2];
+ const e=document.querySelector('header').style;if(p[3]){e.setProperty('--band',`color-mix(in srgb,${p[3]} 34%,var(--bg))`);e.setProperty('--bi','var(--ink)')}else{e.removeProperty('--band');e.removeProperty('--bi')}
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(h==='cerca'){$('q').value=word;$('q').oninput=()=>{word=$('q').value;$('r').innerHTML=results()};if(h!==here&&!word)$('q').focus()}
+ return h};
+history.scrollRestoration='manual';addEventListener('scroll',()=>{if(!$('play').open)pos[here]=scrollY},{passive:true});
+const go=back=>{const h=draw(),y=back?pos[h]||0:0;if(h!==here){const first=!here;here=h;scrollTo(0,y);if(h!=='cerca'&&!first)$('h').focus({preventScroll:true})}};
+let back=false,click=false;addEventListener('popstate',()=>{back=true;setTimeout(()=>back=false,50)});
+addEventListener('hashchange',()=>{const b=back&&!click;click=false;go(b)});document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){click=true;setTimeout(()=>click=false,300)}},true);
+$('back').onclick=()=>{const up={t:'#tecniche',s:'#soggetti',i:'#insegnanti',c:'#tecniche'}[here[0]];click=false;if(history.state?.in||pos[up.slice(1)]!==undefined)history.back();else location.hash=up};
+$('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.w){word=b.dataset.w;draw()}
+ if(b.dataset.a==='skip'){flip('skip',S[b.dataset.n][0]);draw()}
+ if(b.dataset.a==='no'){save('acquerello-no-installa',1);draw()}
+ if(b.dataset.a==='add'){ask?.prompt();ask=null;draw()}});
+// Lettore. Fuori da un indirizzo proprio YouTube non si puo incorporare: mostra l'anteprima e il link
+const d=$('play');let now=null,nx=null,seq=[],hi=0,cap='',HO='';
+const lab=()=>{if(!now)return;const a=has('fav',now[0]),b=has('seen',now[0]);$('ph').textContent=a?'♥ Preferita':'♡ Preferita';$('ph').setAttribute('aria-pressed',a);$('ps').textContent=b?'Vista ✓':'Segna vista';$('ps').setAttribute('aria-pressed',b)};
+const show=(v,list,name)=>{now=v;cap='';clearInterval(hi);$('pe').hidden=true;const en=v?!!v[5]:/Tabatabaei|Cartwright|Prior|Vidican/.test(name);$('en').hidden=!en;
+ if(v){last=v[0];save('acquerello-ultimo',last)}
+ if(CAN){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v?v[1]:name;
   // Per i video in inglese usa il dominio normale: cosi YouTube puo leggere le lingue preferite dell'account
-  HO='https://www.youtube'+((v?v[5]:!$('en').hidden)?'':'-nocookie')+'.com';f.src=HO+'/embed/'+(v?v[0]+'?'+(at[v[0]]?'start='+Math.max(0,at[v[0]]-5)+'&':''):'videoseries?list='+list+'&')+q;
-  clearInterval(hi);let k=0;hi=setInterval(()=>{if(++k>40)clearInterval(hi);f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),HO)},500);
-  $('pf').replaceChildren(f);
-  $('pt').textContent=v?v[1]:name;$('pn').textContent=v?(v[3]?v[3]+'. ':'')+v[2]+'. '+mins(v[4])+(v[5]?', in inglese':''):'Scorri tra i video con i tasti avanti e indietro del lettore.';
-  $('po').href=v?url(v[0]):'https://www.youtube.com/playlist?list='+list;
-  cap='';nx=v?get(seq[seq.indexOf(v[0])+1]):null;$('ps').hidden=!v;$('pg').hidden=!nx;if(nx)$('pg').textContent='Prossima: '+nx[1];lab();
-  if(!d.open){d.showModal();document.body.style.overflow='hidden';history.pushState({play:1},'')}
-  d.scrollTop=0;$('pt').focus({preventScroll:true})};
- const shut=()=>{if(!d.open)return;keep();clearInterval(hi);$('pf').replaceChildren();d.close();document.body.style.overflow='';now=null;marks()};
- addEventListener('popstate',shut);d.addEventListener('cancel',e=>{e.preventDefault();history.back()});addEventListener('pagehide',keep);$('px').onclick=()=>history.back();
- $('pg').onclick=()=>show(nx);
- $('ps').onclick=()=>{const i=now[0];flip('seen',i);draw();lab()};
- addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)||e.source!==$('pf').firstChild?.contentWindow)return;let m;try{m=JSON.parse(e.data)}catch{return}
-  if(m.event==='infoDelivery'||m.event==='initialDelivery')clearInterval(hi);
-  if(now&&now[5]&&m.info?.playerState===1&&cap!==now[0]){cap=now[0];const w=$('pf').firstChild.contentWindow,c=(f,a)=>w.postMessage(JSON.stringify({event:'command',func:f,args:a,id:1,channel:'widget'}),HO);c('loadModule',['captions']);setTimeout(()=>c('setOption',['captions','track',{languageCode:'en',translationLanguage:{languageCode:'it',languageName:'Italian'}}]),1200)}
-  if(m.event==='onError')$('pe').hidden=false;
-  const o=m.info;if(!now||!o||typeof o!=='object')return;const i=now[0],t=Math.floor(o.currentTime||0);
-  // Finita: vista. Altrimenti ricorda il punto, dopo i primi secondi
-  if(o.playerState===0){delete at[i];keep();if(!has('seen',i)){flip('seen',i);draw();lab()}}
-  else if(t>15&&t!==at[i]&&t<now[4]*60+40){at[i]=t;if(t%5===0)keep()}});
- document.addEventListener('click',e=>{const a=e.target.closest('main a[href^="https://www.youtube.com/"]');if(!a||e.ctrlKey||e.metaKey)return;const u=new URL(a.href),v=get(u.searchParams.get('v')),l=u.searchParams.get('list');
-  if(!v&&!l)return;e.preventDefault();const ul=a.closest('ul');seq=ul?[...ul.querySelectorAll('li[data-i]')].map(x=>x.dataset.i):S.flatMap(s=>s[4]);v?show(v):show(null,l,a.closest('details').querySelector('summary').firstChild.textContent)});
-}
-// Installazione: solo dove l'app ha un indirizzo proprio
-if(/\.github\.io$|^localhost$/.test(location.hostname)){
- const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.append(m);
- navigator.serviceWorker?.register('sw.js').catch(()=>{});
- const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
- if(!app){const ios=/iPhone|iPad/.test(navigator.userAgent);$('inst').hidden=false;
-  $('how').textContent=ios?'In Safari tocca Condividi, poi «Aggiungi alla schermata Home».':'Apri il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home».';
-  let p;addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;$('how').textContent='Avrai la sua icona accanto alle altre app.';$('add').hidden=false});
-  $('add').onclick=()=>{p?.prompt();$('add').hidden=true};addEventListener('appinstalled',()=>$('inst').hidden=true)}
-}
+  HO='https://www.youtube'+(en?'':'-nocookie')+'.com';
+  f.src=HO+'/embed/'+(v?v[0]+'?'+(at[v[0]]?'start='+Math.max(0,at[v[0]]-5)+'&':''):'videoseries?list='+list+'&')+'rel=0&playsinline=1&autoplay=1&hl=it&'+(en?'cc_load_policy=1&cc_lang_pref=it&':'')+'enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  let k=0;hi=setInterval(()=>{if(++k>40)clearInterval(hi);f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),HO)},500);$('pf').replaceChildren(f)}
+ else $('pf').innerHTML=v?th(v[0]):'';
+ $('pt').textContent=v?v[1]:name;$('pn').textContent=v?(v[3]?v[3]+'. ':'')+v[2]+'. '+mins(v[4]):'Passa da un video all\'altro con i tasti del lettore.';
+ $('po').href=v?url(v[0]):'https://www.youtube.com/playlist?list='+list;$('po').textContent=CAN?'Il video non parte? Aprilo su YouTube':'Guarda su YouTube';
+ nx=v?get(seq[seq.indexOf(v[0])+1]):null;document.querySelector('.two').hidden=!v;$('pg').hidden=!nx;if(nx)$('pg').textContent='Prossima: '+nx[1];lab();
+ if(!d.open){d.showModal();document.body.style.overflow='hidden';history.pushState({in:1},'')}
+ d.scrollTop=0;$('pt').focus({preventScroll:true})};
+const keep=()=>save('acquerello-punto',at);
+const shut=()=>{if(!d.open)return;keep();clearInterval(hi);$('pf').replaceChildren();d.close();document.body.style.overflow='';now=null;const y=scrollY;draw();scrollTo(0,y)};
+addEventListener('popstate',shut);addEventListener('pagehide',keep);d.addEventListener('cancel',e=>{e.preventDefault();history.back()});$('px').onclick=()=>history.back();
+$('pg').onclick=()=>show(nx);$('ph').onclick=()=>{flip('fav',now[0]);lab()};$('ps').onclick=()=>{flip('seen',now[0]);lab()};
+addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)||e.source!==$('pf').firstChild?.contentWindow)return;let m;try{m=JSON.parse(e.data)}catch{return}
+ if(m.event==='infoDelivery'||m.event==='initialDelivery')clearInterval(hi);if(m.event==='onError')$('pe').hidden=false;
+ const o=m.info;if(!now||!o||typeof o!=='object')return;const i=now[0],t=Math.floor(o.currentTime||0);
+ // Sottotitoli in italiano per i video in inglese: YouTube puo ignorare la richiesta
+ if(now[5]&&o.playerState===1&&cap!==i){cap=i;const w=$('pf').firstChild.contentWindow,c=(f,a)=>w.postMessage(JSON.stringify({event:'command',func:f,args:a,id:1,channel:'widget'}),HO);c('loadModule',['captions']);setTimeout(()=>c('setOption',['captions','track',{languageCode:'en',translationLanguage:{languageCode:'it',languageName:'Italian'}}]),1200)}
+ if(o.playerState===0){delete at[i];keep();if(!has('seen',i)){flip('seen',i);lab()}}
+ else if(t>15&&t!==at[i]&&t<now[4]*60+40){at[i]=t;if(t%5===0)keep()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-v],a[data-l]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();
+ if(a.dataset.l)return show(null,a.dataset.l,a.dataset.t);const b=a.closest('.list');seq=b?[...b.children].map(x=>x.dataset.v):S.flatMap(s=>s[4]);show(get(a.dataset.v))});
+if(CAN){const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.append(m);navigator.serviceWorker?.register('sw.js').catch(()=>{});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(here==='tecniche')draw()});addEventListener('appinstalled',()=>{save('acquerello-no-installa',1);draw()})}
+go();
 }
 </script>
 </body>
