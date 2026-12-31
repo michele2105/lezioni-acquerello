@@ -51,6 +51,7 @@ li{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:6px;align-item
 li a{display:block;padding:9px 0;text-decoration:none}
 li b{display:block;font-size:19px;line-height:1.28}
 li span{display:block;margin-top:3px;color:var(--soft);font-size:16px;line-height:1.35}
+li .min{font-weight:700;color:var(--act)}
 li.ok b{color:var(--soft)}
 li button{width:48px;height:48px;border:0;border-radius:50%;background:none;padding:10px}
 li svg,nav svg{display:block;width:28px;height:28px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -77,7 +78,7 @@ footer{margin-top:44px;color:var(--soft);font-size:16px}
 <div id="inst" hidden><b>Metti l'app sul telefono</b><p id="how"></p><button class="big" id="add" hidden>Installa</button></div>
 <h2 id="st" tabindex="-1"></h2><p id="sd"></p>
 <div class="tc" id="tc"></div>
-<h3>Da vedere per prime</h3><ul id="sl"></ul>
+<h3>Da vedere per prime<span id="sm0" style="font-weight:400;color:var(--soft)"></span></h3><ul id="sl"></ul>
 <details id="sx"><summary>Per approfondire<small id="sn"></small></summary><ul id="sm"></ul></details>
 <button class="line" id="sk" style="width:100%"></button><button class="line" id="go"></button>
 </section>
@@ -110,128 +111,125 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;
 <script>
 {
 const F='Fantasvale',D='Davide Siddi',C='Cinzia Corbetta',A='Arte per Te',H='Shamila Art',M='Momarte',E='Emmanuele Cammarano',G='Giulia Watercolour',J='Ettore Maiotti',R='Elisa Marianini';
-// [id YouTube, titolo, nota, autore]
+// [id YouTube, titolo, nota, autore, minuti]
 const V=[
-['vjkO3TSYk8c','I materiali necessari','Micro corso, lezione 1',M],
-['0TgRDj1CsTw','I materiali per cominciare','Corso base, lezione 16',F],
-['mK73-k3LIyg','Che cosa sapere sugli acquerelli','Panoramica della tecnica',A],
-['H_Ysb_Hhsc8','Cinque modi di usare il pennello','Con esercizi da rifare',C],
-['gXcBjgaMKN0','L\'unico pennello che serve davvero','Quale scegliere',D],
-['LJ22Fb33ZyE','Carta di cellulosa o di cotone?','La stessa pera dipinta su due carte',C],
-['BXpCAQm1tO8','Se la carta si imbarca','Come rimediare quando si ondula',D],
-['G5jauLsxYbI','Preparare i colori e la tavolozza','Corso, lezione 38',F],
-['aWOfSECcWok','Materiali e primi passi','Per veri principianti, lezione 1'],
-['-AWTjrTSRaI','Bagnato su bagnato e su asciutto','Micro corso, lezione 2',M],
-['hUbcjmGlhEo','La stesura piatta','Errori comuni ed esercizi'],
-['7TU9ZMj3Za8','Sfumare i colori','Corso base, lezione 1',F],
-['4E6z6jW6IXQ','Tre metodi per le sfumature','Dal più facile al più difficile',C],
-['uQ0ZY6--Efk','Velature senza sbavature','Esercizi facili',D],
-['5lp30iRgQa8','Velature e sfumature','Micro corso, lezione 3',M],
-['mu4e8Fhxt_Y','Bagnato su bagnato, la base','Spiegazione breve','Cerchio di Giotto'],
-['5i1V39tg4mI','Bagnato su bagnato senza paura','Come controllarlo',C],
-['iVFZ80rp_vs','Tre modi per il bagnato su bagnato','Tutorial','La valigia delle nuvole'],
-['qlSo5T2Bc4s','Tre trucchi per il bagnato su bagnato','Anche per correggere gli errori',D],
-['9vTI0wpJ3t0','Le due tecniche in un dipinto','In pochi passaggi',D],
-['iiurdlxMXU0','Tre errori da evitare','Per chi inizia',D],
-['SfaHNgP-WTU','Lo sfondo senza errori','Tutorial',D],
-['4E48rToy5NM','Le basi della tecnica','Su due tipi di carta'],
-['qce0m7L2_qA','Le tecniche base','Tutorial','Jacopo Fo'],
-['WJiBysz1ZK0','Ottenere i colori giusti','Con esercizio',D],
-['N0_rfzjohR8','Evitare i colori spenti','Quattro segreti per principianti',D],
-['-7JzG388eHc','Come fare il viola','Un po\' di teoria del colore',M],
-['6fvO0hKLpDA','Un paesaggio con un solo tono','Corso, lezione 8',A],
-['qGIwBrnmbNo','Una pera a velature','Consigli pratici ed esercizio',D],
-['KbmPi-naRx0','Esercizio passo dopo passo','Acqua, colore e velature graduali',D],
-['dYp_Fxkb68c','Dal grigio al colore','Per tutti i livelli',D],
-['-hBe2ZWXXYU','Il metodo più veloce per imparare','Dal disegno alle ombre colorate',D],
-['9WFanGjvTS8','Nove foglie facili','Per principianti',A],
-['BFR6M_jk8O4','Due foglie autunnali','Corso base, lezione 5',F],
-['bYY6H-vL0sI','Foglie autunnali facili','Tutorial',F],
-['-xvOK_Ag1xo','Sette fiori facili','Per principianti',A],
-['2FjxUe_Fayg','I papaveri','Con le due tecniche principali'],
-['AR5Wp0r6Wv8','Le peonie','Con pochi colori',G],
-['z4oStb2Y7q4','Due frutti facili','Bagnato su bagnato',A],
-['dNwiiZgZsWg','L\'anguria','Per principianti'],
-['iP64p30jjGs','Una clementina','Studio guidato, adatto a tutti',D],
-['1sS2O-6fKxE','La melagrana','Tutorial',F],
-['dTi4AwKEThU','Piante semplici e rilassanti','Tutorial facile',H],
-['TELrbQ7yljI','La tua iniziale decorata','Per principianti',A],
-['ZhnSwgUWwXM','I ghiaccioli','Corso, lezione 37',F],
-['r006snihK0M','La corolla di un fiore','Corso base, lezione 10',F],
-['oW8JlcSLego','Una rosa realistica','Corso, lezione 34',F],
-['CqpJPbxgSMc','Un cielo con nuvole','Corso base, lezione 2',F],
-['aFR8Er97fcQ','Le nuvole','Bagnato su bagnato',F],
-['ZHPbid8-EV4','Un paesaggio facile facile','Passo passo','Alain Guidetti'],
-['5AVBHrE_WGw','Tre paesaggi per iniziare','Per principianti assoluti'],
-['128wYcnTg0M','Un paesaggio semplice','Tutorial',H],
-['kp4WJWdBfcM','Tre tramonti semplicissimi','Tutorial facile',H],
-['QFE6OHnw-ac','L\'effetto pioggia','In dieci minuti',H],
-['Bs449cgXhtw','Un paesaggio completo','Prima puntata per LA3',F],
-['BI__5rtNRwg','Un paesaggio con le matite acquerellabili','In pochi passaggi',D],
-['BAF2rnRaObo','Un albero','Con un vecchio pennello'],
-['NAt3W6NR4ug','Diversi tipi di alberi','Esecuzione veloce'],
-['7ZAY7tp8R2A','La neve','Uno dei modi per dipingerla'],
-['sRbai_EjdOA','La Via Lattea','Vista da una foresta',C],
-['zcYuJbdw2rw','Cielo e mare','Atmosfera, profondità e riflessi',D],
-['BvSdnpHjUG4','Le onde del mare','Tutorial',F],
-['NYVVue5rKJc','La luce sull\'acqua','In poche mosse',F],
-['AlZzLAX5ea4','I riflessi sull\'acqua','Tutorial',D],
-['ADCmhpLFKc8','Mare, riflessi e barche','Un peschereccio, passo passo',D],
-['O-9fLUwR6mM','Le onde con una tecnica diversa','Studio per un dipinto',D],
-['amuLvN0rVjc','Grecia, riflessi sul mare','Paesaggio con rocce','Laura Sarra'],
-['rzg1yPWaPPs','Barche e riflessi dal vero','Corso, lezione 1','Lorenzo Dotti'],
-['_-fhd9OIu8w','Tramonto su Venezia','Con cinque colori','else-watercolors'],
-['ywcSa5i20vs','Un imbarcadero di Venezia','Seconda lezione a Venezia',J],
-['Rk-XFgwTRAA','Venezia: riflessi e architettura','Lezione pratica, parte 2'],
-['pKzkRKXRvJY','Paesaggio con ponte','La prospettiva, lezione 1','Tatiana Smirnova'],
-['jG0agaQ3Da4','Uno scorcio urbano','Prima di cinque parti'],
-['42Sl8h0VFGk','Un quadro facile con la mascheratura','Tre tecniche insieme',A],
-['nNZFlwzv_lA','I liquidi per mascheratura','Come si usano e quale scegliere'],
-['q_O-oH5rSrU','Dieci effetti con la mascheratura','Tutorial',C],
-['B2z8AzU9bak','Il lifting: sollevare il colore','Tecnica avanzata',C],
-['H2TZyRpTkSY','Una galassia su tre carte','Tutorial',F],
-['n-UtDWbupLw','La tecnica in negativo in 5 minuti','Dimostrazione'],
-['vvN34K3n89c','Il negativo nel fogliame','Che cos\'è e come usarlo',H],
-['lxr0fUpJLfo','Foglie in negativo','Studio','Marianna Bevilacqua'],
-['jlQXA2zA_dA','Un gatto in negativo','Corso, lezione 36',F],
-['gkeobeDla_U','L\'effetto legno','Venature e sfumature','Ilaria Elisa Torre'],
-['ZqBRq8iEKTE','Un paesaggio sottomarino','Bagnato su bagnato in una sola seduta',E],
-['OU9NF6P--1Q','Bordi netti e bordi sfumati','Esecuzione completa',E],
-['q2lUDzB_Xwc','Dipingere il vetro','Tutorial',H],
-['lKrw3uWucC4','Le trasparenze del vetro','Dimostrazione',R],
-['-DPjMdOghcE','Natura morta con i cachi','Tutorial'],
-['iQEvJTip_Mc','Natura morta dal vero','Lezione completa, 49 minuti',J],
-['DrsrvOV7jdI','Botanica in stile nordico','Quadri semplici ed eleganti',A],
-['q5tISGSqAO4','Acquerello botanico','Esempio di lezione'],
-['cW900uwl15s','Acquerello botanico, seconda parte','Circa 50 minuti','Cecilia Marra'],
-['RbYVfpM9AuE','Le piume in due modi','Corso, lezione 35',F],
-['w14393VKgIU','Un pettirosso','Tutorial facile',H],
-['gaaxe4Gi1O0','Il pelo degli animali','Dal bagnato ai dettagli'],
-['JFUO7Ld_Isg','Una volpe','Da un corso dal vivo',E],
-['UPhLjGuU9HQ','I colori dell\'incarnato','La ricerca del colore','Alberto Repetti'],
-['UmPSr5N80DE','Un occhio realistico','Tutorial',H],
-['TDiPwg-ly0I','Un ritratto senza sapere l\'anatomia','Prima parte',D],
-['21BcOvYJUuo','Un ritratto maschile','In pochi passaggi',H],
-['eSKFL6qC-Vk','Dipingere un volto','Tutti i passaggi, lezione 6'],
-['JUuyI5FwZDI','Dipingere volti','Dimostrazione','Andrea Mancini'],
-['Kb_oozJmYrg','Effetti speciali con sale, alcol e cera','Corso base, lezione 3',F],
-['8y8rwpF6SGo','Effetti speciali con il sale','Per principianti, lezione 5'],
-['nLiyjE6Ps0Q','Sale grosso e pellicola da cucina','Che cosa succede al colore'],
-['92hxJczYGGM','Sale fino o sale grosso?','Confronto tra i due effetti'],
-['eYtIy4yxx6c','L\'effetto acqua con l\'alcol','Fondali sfumati'],
-['VJAc_ar-H_M','Illustrare con penna e acquerello','Metodo facile']];
+['vjkO3TSYk8c','I materiali necessari','Micro corso, lezione 1',M,2],
+['0TgRDj1CsTw','I materiali per cominciare','Corso base, lezione 16',F,25],
+['mK73-k3LIyg','Che cosa sapere sugli acquerelli','Panoramica della tecnica',A,12],
+['H_Ysb_Hhsc8','Cinque modi di usare il pennello','Con esercizi da rifare',C,8],
+['gXcBjgaMKN0','L\'unico pennello che serve davvero','Quale scegliere',D,1],
+['LJ22Fb33ZyE','Carta di cellulosa o di cotone?','La stessa pera dipinta su due carte',C,14],
+['BXpCAQm1tO8','Se la carta si imbarca','Come rimediare quando si ondula',D,1],
+['G5jauLsxYbI','Preparare i colori e la tavolozza','Corso, lezione 38',F,32],
+['aWOfSECcWok','Materiali e primi passi','Per veri principianti, lezione 1','Disegnatu',15],
+['-AWTjrTSRaI','Bagnato su bagnato e su asciutto','Micro corso, lezione 2',M,1],
+['hUbcjmGlhEo','La stesura piatta','Errori comuni ed esercizi',C,9],
+['7TU9ZMj3Za8','Sfumare i colori','Corso base, lezione 1',F,9],
+['4E6z6jW6IXQ','Tre metodi per le sfumature','Dal più facile al più difficile',C,10],
+['uQ0ZY6--Efk','Velature senza sbavature','Esercizi facili',D,21],
+['5lp30iRgQa8','Velature e sfumature','Micro corso, lezione 3',M,2],
+['mu4e8Fhxt_Y','Bagnato su bagnato, la base','Spiegazione breve','Cerchio di Giotto',9],
+['5i1V39tg4mI','Bagnato su bagnato senza paura','Come controllarlo',C,12],
+['iVFZ80rp_vs','Tre modi per il bagnato su bagnato','Tutorial','La valigia delle nuvole',8],
+['qlSo5T2Bc4s','Tre trucchi per il bagnato su bagnato','Anche per correggere gli errori',D,16],
+['9vTI0wpJ3t0','Le due tecniche in un dipinto','In pochi passaggi',D,10],
+['iiurdlxMXU0','Tre errori da evitare','Per chi inizia',D,24],
+['SfaHNgP-WTU','Lo sfondo senza errori','Tutorial',D,15],
+['4E48rToy5NM','Le basi della tecnica','Su due tipi di carta','Nicoletta Caruso',32],
+['WJiBysz1ZK0','Una tavolozza con soli tre colori','Ottenere le tinte giuste, con esercizio',D,32],
+['N0_rfzjohR8','Evitare i colori spenti','Quattro segreti per principianti',D,10],
+['-7JzG388eHc','Come fare il viola','Un po\' di teoria del colore',M,8],
+['6fvO0hKLpDA','Un paesaggio con un solo tono','Corso, lezione 8',A,19],
+['qGIwBrnmbNo','Una pera a velature','Consigli pratici ed esercizio',D,12],
+['KbmPi-naRx0','Esercizio passo dopo passo','Acqua, colore e velature graduali',D,11],
+['dYp_Fxkb68c','Dal grigio al colore','Per tutti i livelli',D,15],
+['-hBe2ZWXXYU','Il metodo più veloce per imparare','Dal disegno alle ombre colorate',D,20],
+['9WFanGjvTS8','Nove foglie facili','Per principianti',A,17],
+['BFR6M_jk8O4','Due foglie autunnali','Corso base, lezione 5',F,10],
+['bYY6H-vL0sI','Foglie autunnali facili','Tutorial',F,18],
+['-xvOK_Ag1xo','Sette fiori facili','Per principianti',A,17],
+['2FjxUe_Fayg','I papaveri','Con le due tecniche principali','Arianna Guadagni',33],
+['AR5Wp0r6Wv8','Le peonie','Con pochi colori',G,5],
+['z4oStb2Y7q4','Due frutti facili','Bagnato su bagnato',A,8],
+['dNwiiZgZsWg','L\'anguria','Per principianti','Colourcreation',13],
+['iP64p30jjGs','Una clementina','Studio guidato, adatto a tutti',D,23],
+['1sS2O-6fKxE','La melagrana','Tutorial',F,9],
+['dTi4AwKEThU','Piante semplici e rilassanti','Tutorial facile',H,11],
+['TELrbQ7yljI','La tua iniziale decorata','Per principianti',A,12],
+['ZhnSwgUWwXM','I ghiaccioli','Corso, lezione 37',F,14],
+['r006snihK0M','La corolla di un fiore','Corso base, lezione 10',F,8],
+['oW8JlcSLego','Una rosa realistica','Corso, lezione 34',F,16],
+['CqpJPbxgSMc','Un cielo con nuvole','Corso base, lezione 2',F,7],
+['aFR8Er97fcQ','Le nuvole','Bagnato su bagnato',F,8],
+['ZHPbid8-EV4','Un paesaggio facile facile','Passo passo','Alain Guidetti',10],
+['5AVBHrE_WGw','Tre paesaggi per iniziare','Per principianti assoluti',D,27],
+['128wYcnTg0M','Un paesaggio semplice','Tutorial',H,13],
+['kp4WJWdBfcM','Tre tramonti semplicissimi','Tutorial facile',H,10],
+['QFE6OHnw-ac','L\'effetto pioggia','In dieci minuti',H,9],
+['Bs449cgXhtw','Un paesaggio completo','Prima puntata per LA3',F,12],
+['BI__5rtNRwg','Un paesaggio con le matite acquerellabili','In pochi passaggi',D,8],
+['BAF2rnRaObo','Un albero','Con un vecchio pennello','Diego Atzori',13],
+['NAt3W6NR4ug','Diversi tipi di alberi','Esecuzione veloce','Elisa Marianini',10],
+['7ZAY7tp8R2A','La neve','Uno dei modi per dipingerla','Elisa Marianini',17],
+['sRbai_EjdOA','La Via Lattea','Stelle ed effetto nebulosa',C,11],
+['zcYuJbdw2rw','Cielo e mare','Atmosfera, profondità e riflessi',D,22],
+['BvSdnpHjUG4','Le onde del mare','Tutorial',F,12],
+['NYVVue5rKJc','La luce sull\'acqua','In poche mosse',F,8],
+['AlZzLAX5ea4','I riflessi sull\'acqua','Tutorial',D,8],
+['ADCmhpLFKc8','Mare, riflessi e barche','Un peschereccio, passo passo',D,17],
+['O-9fLUwR6mM','Le onde con una tecnica diversa','Studio per un dipinto',D,17],
+['amuLvN0rVjc','Grecia, riflessi sul mare','Paesaggio con rocce','Laura Sarra',28],
+['rzg1yPWaPPs','Barche e riflessi dal vero','Corso, lezione 1','Lorenzo Dotti',6],
+['_-fhd9OIu8w','Tramonto su Venezia','Con cinque colori','else-watercolors',21],
+['ywcSa5i20vs','Un imbarcadero di Venezia','Seconda lezione a Venezia',J,10],
+['Rk-XFgwTRAA','Venezia: riflessi e architettura','Lezione pratica, parte 2','Marco Grimandi',12],
+['pKzkRKXRvJY','Paesaggio con ponte','La prospettiva, lezione 1','Tatiana Smirnova',105],
+['jG0agaQ3Da4','Uno scorcio urbano: il disegno','Prima di cinque parti','Accademia del Disegno',9],
+['42Sl8h0VFGk','Un quadro facile con la mascheratura','Tre tecniche insieme',A,13],
+['nNZFlwzv_lA','I liquidi per mascheratura','Come si usano e quale scegliere','LaurArt1976',35],
+['q_O-oH5rSrU','Dieci effetti con la mascheratura','Tutorial',C,10],
+['B2z8AzU9bak','Il lifting: sollevare il colore','Tecnica avanzata',C,8],
+['H2TZyRpTkSY','Una galassia su tre carte','Tutorial',F,22],
+['n-UtDWbupLw','La tecnica in negativo in 5 minuti','Dimostrazione','La valigia delle nuvole',5],
+['vvN34K3n89c','Il negativo nel fogliame','Che cos\'è e come usarlo',H,13],
+['lxr0fUpJLfo','Foglie in negativo','Studio','Marianna Bevilacqua',19],
+['jlQXA2zA_dA','Un gatto in negativo','Corso, lezione 36',F,15],
+['gkeobeDla_U','L\'effetto legno','Venature e sfumature','Ilaria Elisa Torre',12],
+['OU9NF6P--1Q','Un paesaggio sottomarino','Bordi netti e sfumati, esecuzione completa',E,22],
+['q2lUDzB_Xwc','Dipingere il vetro','Tutorial',H,15],
+['-DPjMdOghcE','Natura morta con i cachi','Tutorial','Felice Feltracco',22],
+['iQEvJTip_Mc','Natura morta dal vero','Lezione completa, 49 minuti',J,49],
+['DrsrvOV7jdI','Botanica in stile nordico','Quadri semplici ed eleganti',A,23],
+['cW900uwl15s','Acquerello botanico, seconda parte','Circa 50 minuti','Cecilia Marra',55],
+['RbYVfpM9AuE','Le piume in due modi','Corso, lezione 35',F,14],
+['w14393VKgIU','Un pettirosso','Tutorial facile',H,8],
+['gaaxe4Gi1O0','Il pelo degli animali','Dal bagnato ai dettagli','Il Laboratorio Artistico',7],
+['JFUO7Ld_Isg','Una volpe','Da un corso dal vivo',E,13],
+['UPhLjGuU9HQ','I colori dell\'incarnato','La ricerca del colore','Alberto Repetti',20],
+['UmPSr5N80DE','Un occhio realistico','Tutorial',H,19],
+['TDiPwg-ly0I','Un ritratto senza sapere l\'anatomia','Prima parte',D,28],
+['21BcOvYJUuo','Un ritratto maschile','In pochi passaggi',H,9],
+['eSKFL6qC-Vk','Dipingere un volto','Tutti i passaggi, lezione 6','elyART',137],
+['JUuyI5FwZDI','Dipingere volti','Dimostrazione','Andrea Mancini',12],
+['Kb_oozJmYrg','Effetti speciali con sale, alcol e cera','Corso base, lezione 3',F,5],
+['8y8rwpF6SGo','Effetti speciali con il sale','Per principianti, lezione 5','Arianna Guadagni',34],
+['nLiyjE6Ps0Q','Sale grosso e pellicola da cucina','Che cosa succede al colore','Il Laboratorio Artistico',1],
+['92hxJczYGGM','Sale fino o sale grosso?','Confronto tra i due effetti','Ilaria Elisa Torre',10],
+['eYtIy4yxx6c','L\'effetto acqua con l\'alcol','Fondali sfumati','Disegnatu',9],
+['J09PxX2FBE0','Frutti d\'autunno','Per principianti, lezione 2','Arianna Guadagni',36],
+['FhZ9bG7ZLoA','Uno scorcio urbano: il colore','Seconda parte, le prime campiture','Accademia del Disegno',21]];
 // Tecniche: nome breve, titolo, descrizione, colore, lezioni principali, altre, schede [nome, quando, come, errore]
 const S=[
-["Materiali","Materiali e pennello","Carta, colori e controllo del pennello.","#f2b31b","LJ22Fb33ZyE H_Ysb_Hhsc8 gXcBjgaMKN0","vjkO3TSYk8c 0TgRDj1CsTw G5jauLsxYbI BXpCAQm1tO8 mK73-k3LIyg aWOfSECcWok",[
+["Materiali","Materiali e pennello","Carta, colori e controllo del pennello.","#f2b31b","LJ22Fb33ZyE H_Ysb_Hhsc8 aWOfSECcWok","0TgRDj1CsTw G5jauLsxYbI mK73-k3LIyg vjkO3TSYk8c BXpCAQm1tO8 gXcBjgaMKN0",[
 ["La carta","Sempre: è il materiale che cambia di più il risultato.","Scegli fogli da 300 g. Quelli in cotone restano bagnati più a lungo e perdonano di più.","Dare la colpa a te stessa quando è la carta che asciuga troppo in fretta."],
 ["Il pennello","Per passare da una linea sottile a una macchia larga.","Tienilo più verticale e usa la punta per le linee. Inclinalo e premi per coprire.","Usare un pennello troppo piccolo su una superficie grande."]]],
 ["Stesure","Stesure e sfumature","Coprire una superficie in modo uniforme o farla schiarire a poco a poco.","#f07a24","iiurdlxMXU0 hUbcjmGlhEo 4E6z6jW6IXQ","7TU9ZMj3Za8 SfaHNgP-WTU",[
 ["Stesura uniforme","Sfondi, muri, cieli senza nuvole.","Prepara colore in abbondanza, inclina il foglio e trascina verso il basso la goccia che si forma sul bordo.","Tornare indietro a ritoccare una zona che sta asciugando."],
 ["Sfumatura","Cieli, ombre, superfici curve.","Parti con il colore intenso e a ogni riga aggiungi un po' d'acqua, finché diventa quasi bianco.","Aggiungere troppa acqua tutta insieme: spinge indietro il colore e lascia un alone."]]],
-["Velature","Velature","Strati trasparenti, uno sopra l'altro, per dare profondità.","#d9342b","uQ0ZY6--Efk 5lp30iRgQa8 KbmPi-naRx0","qGIwBrnmbNo dYp_Fxkb68c -hBe2ZWXXYU",[
+["Velature","Velature","Strati trasparenti, uno sopra l'altro, per dare profondità.","#d9342b","uQ0ZY6--Efk KbmPi-naRx0 qGIwBrnmbNo","5lp30iRgQa8 dYp_Fxkb68c -hBe2ZWXXYU",[
 ["Velatura","Ombre, volume, colori più ricchi.","Stendi un colore molto diluito sopra uno strato del tutto asciutto, con poche pennellate leggere.","Non aspettare: se sotto è ancora umido, gli strati si mescolano e si sporcano."],
 ["Bistro","Per impostare luci e ombre prima del colore.","Dipingi le ombre con un bruno diluito, fai asciugare e poi passa i colori sopra.","Fare il bruno troppo scuro: i colori sopra si spengono."]]],
-["Bagnato","Bagnato su bagnato e su asciutto","Le due tecniche principali: bordi che si sciolgono o bordi netti.","#2b7fd6","-AWTjrTSRaI 5i1V39tg4mI qlSo5T2Bc4s","mu4e8Fhxt_Y iVFZ80rp_vs 9vTI0wpJ3t0 4E48rToy5NM qce0m7L2_qA aFR8Er97fcQ ZqBRq8iEKTE",[
+["Bagnato","Bagnato su bagnato e su asciutto","Le due tecniche principali: bordi che si sciolgono o bordi netti.","#2b7fd6","mu4e8Fhxt_Y 5i1V39tg4mI qlSo5T2Bc4s","-AWTjrTSRaI iVFZ80rp_vs 9vTI0wpJ3t0 4E48rToy5NM aFR8Er97fcQ",[
 ["Bagnato su bagnato","Nuvole, nebbia, sfondi morbidi.","Bagna il foglio finché è lucido ma senza pozze, poi appoggia il colore e lascialo muovere da solo.","Usare un colore più acquoso del foglio: si formano macchie a cavolfiore."],
 ["Bagnato su asciutto","Contorni, dettagli, forme precise.","Dipingi con il pennello carico su carta asciutta.","Lavorare con poco colore: la pennellata si interrompe e si vedono i segni."]]],
 ["Colore","Colore e tono","Mescolare senza sporcare e scegliere chiari e scuri.","#3c9a4e","WJiBysz1ZK0 N0_rfzjohR8 6fvO0hKLpDA","-7JzG388eHc UPhLjGuU9HQ",[
@@ -243,27 +241,26 @@ const S=[
 ["Bordi morbidi","Per far svanire un contorno.","Passa un pennello pulito e appena umido lungo il bordo prima che asciughi.","Usare un pennello gocciolante: crea un alone."]]],
 ["Negativo","Pittura in negativo","Dipingere lo sfondo per far apparire la forma.","#7a4fd0","n-UtDWbupLw vvN34K3n89c lxr0fUpJLfo","jlQXA2zA_dA",[
 ["Negativo","Foglie chiare su fondo scuro, erba, rami, fiori bianchi.","Stendi un colore chiaro e fallo asciugare. Disegna la forma e scurisci tutto quello che le sta intorno. Ripeti con uno strato più scuro.","Scurire troppo subito: non resta spazio per gli strati successivi."]]],
-["Effetti","Effetti e tecniche miste","Sale, alcol, pellicola, cera, pennello asciutto e penna.","#a32a6e","Kb_oozJmYrg 8y8rwpF6SGo eYtIy4yxx6c","nLiyjE6Ps0Q 92hxJczYGGM H2TZyRpTkSY gkeobeDla_U QFE6OHnw-ac VJAc_ar-H_M BI__5rtNRwg",[
+["Effetti","Effetti e tecniche miste","Sale, alcol, pellicola, cera, pennello asciutto e penna.","#a32a6e","Kb_oozJmYrg 8y8rwpF6SGo eYtIy4yxx6c","nLiyjE6Ps0Q 92hxJczYGGM H2TZyRpTkSY gkeobeDla_U QFE6OHnw-ac BI__5rtNRwg",[
 ["Sale","Neve, stelle, superfici antiche.","Spargi pochi grani quando il colore è ancora lucido, senza pozze. Toglili da asciutto.","Metterlo troppo presto o troppo tardi: l'effetto non si forma."],
 ["Alcol","Bolle, fondali marini.","Fai cadere qualche goccia sul colore bagnato con un cotton fioc.","Usarlo vicino a fiamme o in una stanza chiusa: è infiammabile."],
 ["Pellicola","Rocce, ghiaccio, foglie fitte.","Appoggiala stropicciata sul colore bagnato e toglila quando è asciutto.","Sollevarla prima: le forme si sciolgono."],
 ["Cera","Riflessi sull'acqua, pioggia.","Traccia i segni con un pastello bianco e poi dipingi sopra.","Sbagliare il segno: la cera non si toglie."],
 ["Pennello asciutto","Erba, corteccia, legno, luccichio del mare.","Scarica il pennello sulla carta da cucina e passalo di lato, veloce, su carta ruvida.","Avere ancora troppa acqua: i vuoti si riempiono. Su questa tecnica non c'è ancora un video nell'app."],
-["Penna e acquerello","Schizzi, case, quaderni di viaggio.","Disegna con una penna a inchiostro resistente all'acqua, aspetta e colora con leggerezza.","Usare una penna normale: l'inchiostro può sciogliersi."]]]
+["Penna e acquerello","Schizzi, case, quaderni di viaggio.","Disegna con una penna a inchiostro resistente all'acqua, aspetta e colora con leggerezza.","Usare una penna normale: l'inchiostro può sciogliersi. Su questa tecnica non c'è ancora un video nell'app."]]]
 ].map(s=>[...s.slice(0,4),s[4].split(' '),s[5].split(' '),s[6]]);
 // Soggetti: nome, lezioni dalla piu semplice
 const X=[
 ["Foglie e piante","9WFanGjvTS8 bYY6H-vL0sI dTi4AwKEThU BFR6M_jk8O4"],
-["Fiori","-xvOK_Ag1xo 2FjxUe_Fayg TELrbQ7yljI AR5Wp0r6Wv8 DrsrvOV7jdI r006snihK0M oW8JlcSLego q5tISGSqAO4 cW900uwl15s"],
-["Frutta e natura morta","iP64p30jjGs z4oStb2Y7q4 dNwiiZgZsWg qGIwBrnmbNo ZhnSwgUWwXM 1sS2O-6fKxE -DPjMdOghcE iQEvJTip_Mc"],
+["Fiori","-xvOK_Ag1xo 2FjxUe_Fayg TELrbQ7yljI AR5Wp0r6Wv8 DrsrvOV7jdI r006snihK0M oW8JlcSLego cW900uwl15s"],
+["Frutta, vetro e natura morta","iP64p30jjGs z4oStb2Y7q4 J09PxX2FBE0 dNwiiZgZsWg qGIwBrnmbNo ZhnSwgUWwXM 1sS2O-6fKxE -DPjMdOghcE q2lUDzB_Xwc iQEvJTip_Mc"],
 ["Cieli","CqpJPbxgSMc aFR8Er97fcQ kp4WJWdBfcM QFE6OHnw-ac sRbai_EjdOA H2TZyRpTkSY"],
 ["Alberi e paesaggi","ZHPbid8-EV4 5AVBHrE_WGw 128wYcnTg0M BAF2rnRaObo NAt3W6NR4ug 6fvO0hKLpDA BI__5rtNRwg Bs449cgXhtw 7ZAY7tp8R2A"],
-["Mare e riflessi","zcYuJbdw2rw NYVVue5rKJc AlZzLAX5ea4 BvSdnpHjUG4 ADCmhpLFKc8 O-9fLUwR6mM amuLvN0rVjc rzg1yPWaPPs ZqBRq8iEKTE"],
-["Città e prospettiva","_-fhd9OIu8w ywcSa5i20vs pKzkRKXRvJY jG0agaQ3Da4 Rk-XFgwTRAA"],
-["Vetro e trasparenze","q2lUDzB_Xwc lKrw3uWucC4"],
+["Mare e riflessi","zcYuJbdw2rw NYVVue5rKJc AlZzLAX5ea4 BvSdnpHjUG4 ADCmhpLFKc8 O-9fLUwR6mM amuLvN0rVjc rzg1yPWaPPs OU9NF6P--1Q"],
+["Città e prospettiva","_-fhd9OIu8w ywcSa5i20vs jG0agaQ3Da4 FhZ9bG7ZLoA Rk-XFgwTRAA pKzkRKXRvJY"],
 ["Animali","w14393VKgIU RbYVfpM9AuE gaaxe4Gi1O0 JFUO7Ld_Isg jlQXA2zA_dA"],
 ["Volti e ritratti","UPhLjGuU9HQ UmPSr5N80DE TDiPwg-ly0I 21BcOvYJUuo eSKFL6qC-Vk JUuyI5FwZDI"]].map(x=>[x[0],x[1].split(' ')]);
-const T=[[F,'https://www.youtube.com/playlist?list=UUGfdHcCgzfsCqGk20IRF4ew'],[D,'https://www.youtube.com/playlist?list=PLQ9f6bsz871m9qvWZjy-DlhuD71xJ5lxZ'],[C,'https://www.youtube.com/playlist?list=UUT-a-eei6ZzK_XvEIf4nVHQ'],[A,'https://www.youtube.com/playlist?list=PLy0HGo5jjb9QcIn30ei2YCPr00fK9lNeg'],[H,'https://www.youtube.com/playlist?list=PLGBjd18j33iXR17HKdvN6P5jiuczvFCBQ'],[M,'https://www.youtube.com/playlist?list=UUt7MNfQKim_kIY3o90GCxvQ'],[E,'']];
+const T=[[F,'https://www.youtube.com/playlist?list=UUGfdHcCgzfsCqGk20IRF4ew'],[D,'https://www.youtube.com/playlist?list=PLQ9f6bsz871m9qvWZjy-DlhuD71xJ5lxZ'],[C,'https://www.youtube.com/playlist?list=UUT-a-eei6ZzK_XvEIf4nVHQ'],[A,'https://www.youtube.com/playlist?list=PLy0HGo5jjb9QcIn30ei2YCPr00fK9lNeg'],[H,'https://www.youtube.com/playlist?list=PLGBjd18j33iXR17HKdvN6P5jiuczvFCBQ'],[M,'https://www.youtube.com/playlist?list=UUt7MNfQKim_kIY3o90GCxvQ'],['Arianna Guadagni','https://www.youtube.com/@AriannaGuadagniFineArt']];
 const $=i=>document.getElementById(i),url=i=>'https://www.youtube.com/watch?v='+i,all=(s,f)=>document.querySelectorAll(s).forEach(f),N=S.length;
 const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch{return[]}};
 const key={seen:'acquerello-visti',fav:'acquerello-preferiti',skip:'acquerello-sapute'},L=Object.fromEntries(Object.entries(key).map(([k,v])=>[k,load(v)]));
@@ -271,7 +268,8 @@ const has=(k,i)=>L[k].includes(i),get=i=>V.find(v=>v[0]===i),done=a=>a.filter(i=
 const flip=(k,i)=>{L[k]=has(k,i)?L[k].filter(x=>x!==i):[...L[k],i];try{localStorage.setItem(key[k],JSON.stringify(L[k]))}catch{}};
 const known=n=>has('skip',S[n-1][0]),fill=n=>known(n)?1:done(S[n-1][4])/S[n-1][4].length,todo=()=>S.findIndex((s,i)=>fill(i+1)<1)+1;
 const HE='<svg viewBox="0 0 24 24"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg>',CK='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12l4 4 6-7"/></svg>';
-const row=(v,who)=>`<li data-i="${v[0]}"><a href="${url(v[0])}" target="_blank" rel="noopener"><b>${v[1]}</b><span>${who&&v[3]?v[3]+'. ':''}${v[2]}</span></a><button class="fav" data-k="fav" aria-label="Preferito: ${v[1]}">${HE}</button><button class="seen" data-k="seen" aria-label="Visto: ${v[1]}">${CK}</button></li>`;
+const mins=m=>m<60?m+' min':Math.floor(m/60)+' h '+(m%60?m%60+' min':'');
+const row=(v,who)=>`<li data-i="${v[0]}"><a href="${url(v[0])}" target="_blank" rel="noopener"><b>${v[1]}</b><span>${who&&v[3]?v[3]+'. ':''}${v[2]}</span><span class="min">${mins(v[4])}</span></a><button class="fav" data-k="fav" aria-label="Preferito: ${v[1]}">${HE}</button><button class="seen" data-k="seen" aria-label="Visto: ${v[1]}">${CK}</button></li>`;
 const ids=(a,w)=>a.map(i=>row(get(i),w)).join('');let cur=todo()||N;
 $('tin').innerHTML=S.map((s,n)=>`<button data-n="${n+1}" style="--c:${s[3]}"><i></i><u></u><span>${s[0]}</span></button>`).join('');
 // Ordine unico delle lezioni: prima le tecniche, poi i soggetti
@@ -287,7 +285,7 @@ const draw=()=>{
  $('nl').textContent=!n?'Le hai viste tutte! Rivedi':(d?'Prossima lezione: ':'Comincia da qui: ')+S[n-1][0].toLowerCase();$('nt').textContent=v[1];$('next').href=url(v[0]);
  const s=S[cur-1];$('st').textContent=s[1];$('sd').textContent=s[2];
  $('sk').textContent=known(cur)?'La sai già ✓ Tocca per rimetterla':'Questa tecnica la so già';
- $('sl').innerHTML=ids(s[4],1);$('sm').innerHTML=ids(s[5],1);$('sn').textContent=s[5].length===1?'1 altra lezione':`${s[5].length} altre lezioni`;
+ $('sl').innerHTML=ids(s[4],1);$('sm0').textContent=', '+mins(s[4].reduce((t,i)=>t+get(i)[4],0))+' in tutto';$('sm').innerHTML=ids(s[5],1);$('sn').textContent=s[5].length===1?'1 altra lezione':`${s[5].length} altre lezioni`;
  $('go').textContent=cur<N?'Prossima tecnica: '+S[cur][1].toLowerCase():'Torna alla prima tecnica';
  const f=O.filter(v=>has('fav',v[0]));$('fn').textContent=f.length?'':'Tocca il cuore accanto a una lezione per ritrovarla qui.';$('fl').innerHTML=f.map(v=>row(v,1)).join('');
  marks();
@@ -320,7 +318,7 @@ if(/\.github\.io$|^localhost$/.test(location.hostname)){
   f.src='https://www.youtube-nocookie.com/embed/'+(v?v[0]+'?':'videoseries?list='+list+'&')+q;
   f.onload=()=>f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'https://www.youtube-nocookie.com');
   $('pf').replaceChildren(f);
-  $('pt').textContent=v?v[1]:name;$('pn').textContent=v?(v[3]?v[3]+'. ':'')+v[2]:'Scorri tra i video con i tasti avanti e indietro del lettore.';
+  $('pt').textContent=v?v[1]:name;$('pn').textContent=v?(v[3]?v[3]+'. ':'')+v[2]+'. '+mins(v[4]):'Scorri tra i video con i tasti avanti e indietro del lettore.';
   $('po').href=v?url(v[0]):'https://www.youtube.com/playlist?list='+list;
   nx=v?get(seq[seq.indexOf(v[0])+1]):null;$('ps').hidden=!v;$('pg').hidden=!nx;if(nx)$('pg').textContent='Prossima: '+nx[1];lab();
   if(!d.open){d.showModal();document.body.style.overflow='hidden';history.pushState({play:1},'')}
