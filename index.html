@@ -268,8 +268,11 @@ const has=(k,i)=>L[k].includes(i),get=i=>V.find(v=>v[0]===i),done=a=>a.filter(i=
 const flip=(k,i)=>{L[k]=has(k,i)?L[k].filter(x=>x!==i):[...L[k],i];try{localStorage.setItem(key[k],JSON.stringify(L[k]))}catch{}};
 const known=n=>has('skip',S[n-1][0]),fill=n=>known(n)?1:done(S[n-1][4])/S[n-1][4].length,todo=()=>S.findIndex((s,i)=>fill(i+1)<1)+1;
 const HE='<svg viewBox="0 0 24 24"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg>',CK='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12l4 4 6-7"/></svg>';
+// Punto in cui si e fermata, in secondi, per ogni lezione
+let at={};try{at=JSON.parse(localStorage.getItem('acquerello-punto'))||{}}catch{}
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),keep=()=>{try{localStorage.setItem('acquerello-punto',JSON.stringify(at))}catch{}};
 const mins=m=>m<60?m+' min':Math.floor(m/60)+' h '+(m%60?m%60+' min':'');
-const row=(v,who)=>`<li data-i="${v[0]}"><a href="${url(v[0])}" target="_blank" rel="noopener"><b>${v[1]}</b><span>${who&&v[3]?v[3]+'. ':''}${v[2]}</span><span class="min">${mins(v[4])}</span></a><button class="fav" data-k="fav" aria-label="Preferito: ${v[1]}">${HE}</button><button class="seen" data-k="seen" aria-label="Visto: ${v[1]}">${CK}</button></li>`;
+const row=(v,who)=>`<li data-i="${v[0]}"><a href="${url(v[0])}" target="_blank" rel="noopener"><b>${v[1]}</b><span>${who&&v[3]?v[3]+'. ':''}${v[2]}</span><span class="min" data-m="${mins(v[4])}"></span></a><button class="fav" data-k="fav" aria-label="Preferito: ${v[1]}">${HE}</button><button class="seen" data-k="seen" aria-label="Visto: ${v[1]}">${CK}</button></li>`;
 const ids=(a,w)=>a.map(i=>row(get(i),w)).join('');let cur=todo()||N;
 $('tin').innerHTML=S.map((s,n)=>`<button data-n="${n+1}" style="--c:${s[3]}"><i></i><u></u><span>${s[0]}</span></button>`).join('');
 // Ordine unico delle lezioni: prima le tecniche, poi i soggetti
@@ -277,7 +280,7 @@ const O=[...new Set([...S.flatMap(s=>[...s[4],...s[5]]),...X.flatMap(x=>x[1])])]
 const main=T.map(t=>t[0]),grp=(n,a,u,sub,w)=>`<details><summary>${n}<small>${a.length} video${sub}</small></summary><ul>${a.map(v=>row(v,w)).join('')}</ul>${u?`<a href="${u}" target="_blank" rel="noopener">Guarda altri suoi video</a>`:''}</details>`;
 $('gl').innerHTML=X.map(x=>grp(x[0],x[1].map(get),'','',1)).join('');
 $('tl').innerHTML=T.map(([n,u])=>grp(n,O.filter(v=>v[3]===n),u,'')).join('')+grp('Altri insegnanti',O.filter(v=>!main.includes(v[3])),'',' di autori diversi',1);
-const marks=()=>all('li[data-i]',l=>{const i=l.dataset.i;l.classList.toggle('ok',has('seen',i));l.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',has(b.dataset.k,i)))});
+const marks=()=>all('li[data-i]',l=>{const i=l.dataset.i,m=l.querySelector('.min');m.textContent=m.dataset.m+(at[i]?', riprendi da '+clock(at[i]):'');l.classList.toggle('ok',has('seen',i));l.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',has(b.dataset.k,i)))});
 const draw=()=>{
  all('#tin button',b=>{const n=+b.dataset.n,q=fill(n);b.setAttribute('aria-pressed',n===cur);b.style.setProperty('--f',q);b.setAttribute('aria-label',`${S[n-1][1]}, ${Math.round(q*100)} per cento`)});
  const d=L.seen.filter(get).length,n=todo(),v=get(n?S[n-1][4].find(i=>!has('seen',i)):S[0][4][0]);
@@ -310,25 +313,30 @@ $('q').oninput=find;addEventListener('hashchange',tab);
 find();cards();draw();tab();
 // Lettore interno: YouTube si puo incorporare solo dove l'app ha un indirizzo proprio
 if(/\.github\.io$|^localhost$/.test(location.hostname)){
- const d=$('play');let now=null,nx=null,seq=[];
+ const d=$('play');let now=null,nx=null,seq=[],hi=0;
  const lab=()=>{const o=now&&has('seen',now[0]);$('ps').textContent=o?'Visto ✓':'Segna come visto'};
  const show=(v,list,name)=>{now=v;$('pe').hidden=true;
   const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v?v[1]:name;
   const q='rel=0&playsinline=1&autoplay=1&hl=it&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-  f.src='https://www.youtube-nocookie.com/embed/'+(v?v[0]+'?':'videoseries?list='+list+'&')+q;
-  f.onload=()=>f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'https://www.youtube-nocookie.com');
+  f.src='https://www.youtube-nocookie.com/embed/'+(v?v[0]+'?'+(at[v[0]]?'start='+Math.max(0,at[v[0]]-5)+'&':''):'videoseries?list='+list+'&')+q;
+  clearInterval(hi);let k=0;hi=setInterval(()=>{if(++k>40)clearInterval(hi);f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'https://www.youtube-nocookie.com')},500);
   $('pf').replaceChildren(f);
   $('pt').textContent=v?v[1]:name;$('pn').textContent=v?(v[3]?v[3]+'. ':'')+v[2]+'. '+mins(v[4]):'Scorri tra i video con i tasti avanti e indietro del lettore.';
   $('po').href=v?url(v[0]):'https://www.youtube.com/playlist?list='+list;
   nx=v?get(seq[seq.indexOf(v[0])+1]):null;$('ps').hidden=!v;$('pg').hidden=!nx;if(nx)$('pg').textContent='Prossima: '+nx[1];lab();
   if(!d.open){d.showModal();document.body.style.overflow='hidden';history.pushState({play:1},'')}
   d.scrollTop=0;$('pt').focus({preventScroll:true})};
- const shut=()=>{if(!d.open)return;$('pf').replaceChildren();d.close();document.body.style.overflow='';now=null};
- addEventListener('popstate',shut);d.addEventListener('cancel',e=>{e.preventDefault();history.back()});$('px').onclick=()=>history.back();
+ const shut=()=>{if(!d.open)return;keep();clearInterval(hi);$('pf').replaceChildren();d.close();document.body.style.overflow='';now=null;marks()};
+ addEventListener('popstate',shut);d.addEventListener('cancel',e=>{e.preventDefault();history.back()});addEventListener('pagehide',keep);$('px').onclick=()=>history.back();
  $('pg').onclick=()=>show(nx);
  $('ps').onclick=()=>{const i=now[0];flip('seen',i);draw();lab()};
  addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)||e.source!==$('pf').firstChild?.contentWindow)return;let m;try{m=JSON.parse(e.data)}catch{return}
-  if(m.event==='onError')$('pe').hidden=false});
+  if(m.event==='infoDelivery'||m.event==='initialDelivery')clearInterval(hi);
+  if(m.event==='onError')$('pe').hidden=false;
+  const o=m.info;if(!now||!o||typeof o!=='object')return;const i=now[0],t=Math.floor(o.currentTime||0);
+  // Finita: vista. Altrimenti ricorda il punto, dopo i primi secondi
+  if(o.playerState===0){delete at[i];keep();if(!has('seen',i)){flip('seen',i);draw();lab()}}
+  else if(t>15&&t!==at[i]&&t<now[4]*60+40){at[i]=t;if(t%5===0)keep()}});
  document.addEventListener('click',e=>{const a=e.target.closest('main a[href^="https://www.youtube.com/"]');if(!a||e.ctrlKey||e.metaKey)return;const u=new URL(a.href),v=get(u.searchParams.get('v')),l=u.searchParams.get('list');
   if(!v&&!l)return;e.preventDefault();const ul=a.closest('ul');seq=ul?[...ul.querySelectorAll('li[data-i]')].map(x=>x.dataset.i):S.flatMap(s=>s[4]);v?show(v):show(null,l,a.closest('details').querySelector('summary').firstChild.textContent)});
 }
