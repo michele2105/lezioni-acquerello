@@ -52,6 +52,8 @@ header p{margin-top:8px}
 .row strong{color:var(--act)}
 #next{display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);gap:16px;align-items:center;margin-top:22px;padding:14px;border-radius:20px;background:var(--act);color:var(--on)}
 #next b{display:block;margin-top:3px;font-size:21px;line-height:1.2}
+.prog{margin-top:24px}.prog p{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;color:var(--soft)}.prog b{font-size:19px;color:var(--ink)}.prog strong{font-size:26px;color:var(--act)}
+.prog div{height:14px;margin:6px 0 8px;border-radius:7px;overflow:hidden;background:var(--card)}.prog i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#f2b31b,#d9342b 45%,#2b7fd6)}
 .big{display:block;width:100%;min-height:54px;margin-top:14px;padding:9px 22px;border:0;border-radius:27px;background:var(--act);color:var(--on);font-weight:700;text-align:center}
 .line{background:none;border:2px solid var(--act);color:var(--act)}
 .note{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--sun)}.note button{margin-top:10px}
@@ -295,9 +297,12 @@ const results=()=>{const w=plain(word).split(/\s+/).filter(Boolean);if(!w.length
  const hit=t=>w.every(x=>t.includes(x)||(x.length>4&&t.includes(x.slice(0,-1)))),r=O.filter(v=>hit(W.get(v[0]))),c=S.flatMap((s,n)=>s[6].some(c=>hit(plain(c.slice(0,2).join(' '))))||hit(plain(s[1]))?[n]:[]);
  return (c.length?'<h3>Tecniche</h3><div class="grid">'+c.map(tile).join('')+'</div>':'')+`<h3>${r.length?num(r.length):'Nessuna lezione trovata'}</h3>`+rows(r.map(v=>v[0]))};
 const tile=n=>{const s=S[n],d=seen(s[4]);return `<a class="tile" href="#t-${n+1}" style="--c:${s[3]};--f:${share(s)*100}%"><i></i><b>${s[1]}</b><span>${EASY[n]}</span><em>${known(s)?'La sai già ✓':d===s[4].length?'Completata ✓':d?`${d} di ${s[4].length} viste`:num(s[4].length+s[5].length)}</em></a>`};
+// Percorso: media delle otto tecniche, contando le lezioni principali; quelle gia sapute valgono come fatte
+const prog=()=>{const p=Math.round(S.reduce((t,s)=>t+share(s),0)/S.length*100),k=S.filter(s=>share(s)===1).length,n=O.filter(v=>has('seen',v[0])).length;
+ return `<div class="prog"><p><b>Il tuo percorso</b><strong>${p}%</strong></p><div role="progressbar" aria-label="Il tuo percorso" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div><p>${n===1?'1 lezione vista':n+' lezioni viste'} su ${O.length} · ${k===1?'1 tecnica':k+' tecniche'} su ${S.length}</p></div>`};
 // Ogni pagina restituisce [titolo, sottotitolo, contenuto, colore]
 const PAGES={
- tecniche:()=>{const [i,l]=nextUp(),v=get(i);return['Lezioni di acquerello','',`<a id="next" data-v="${i}" href="${url(i)}">${thumb(v)}<span>${l}<b>${v[1]}</b></span></a><h3>Che cosa vuoi imparare?</h3><div class="grid">${S.map((s,n)=>tile(n)).join('')}</div>${inst()}`]},
+ tecniche:()=>{const [i,l]=nextUp(),v=get(i);return['Lezioni di acquerello','',`<a id="next" data-v="${i}" href="${url(i)}">${thumb(v)}<span>${l}<b>${v[1]}</b></span></a>${prog()}<h3>Che cosa vuoi imparare?</h3><div class="grid">${S.map((s,n)=>tile(n)).join('')}</div>${inst()}`]},
  soggetti:()=>['Che cosa vuoi dipingere?','',`<div class="grid">${X.map((x,n)=>pic('#s-'+(n+1),x[1][0],x[0],num(x[1].length))).join('')}</div>`],
  insegnanti:()=>['Con chi vuoi imparare?','',`<div class="grid">${T.map((t,n)=>{const a=by(t[0]);return pic('#i-'+(n+1),a[Math.min(1,a.length-1)],t[0],num(a.length)+(get(a[0])[5]?', in inglese':''))}).join('')}${pic('#i-blog','FO_l8uxlg-M','Cécile Vidican','Articoli tradotti').replace(/<img.*?>/,'')}${pic('#i-altri',rest[3],'Altri insegnanti',num(rest.length))}</div>`],
  preferiti:()=>{const f=O.filter(v=>has('fav',v[0])).map(v=>v[0]),m=O.filter(v=>at[v[0]]&&!has('seen',v[0])).map(v=>v[0]);return['Le tue lezioni','',(m.length?'<h3>Da finire</h3>'+rows(m):'')+'<h3>Preferite</h3>'+(f.length?rows(f):'<p style="margin-top:8px;color:var(--soft)">Quando una lezione ti piace, tocca «Preferita» sotto il video: la ritrovi qui.</p>')]},
