@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="h" x1="0" x2="1"><stop offset="0" stop-color="#ffb52e"/><stop offset="1" stop-color="#e98a12"/></linearGradient>
+<linearGradient id="f" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9c4dc"/></linearGradient></defs>
+<rect width="512" height="512" fill="#1f3fae"/>
+<path d="M96 330C70 250 130 196 196 206 232 150 330 150 352 214 424 214 452 288 410 340 420 408 340 440 288 412 232 448 110 424 96 330Z" fill="#fff"/>
+<path d="M120 326C100 262 148 220 204 230 214 282 190 366 164 392 136 378 124 352 120 326Z" fill="#ff5a4d"/>
+<path d="M204 230C240 178 318 180 334 232 318 296 262 330 196 330 206 296 210 262 204 230Z" fill="#ffc83d"/>
+<path d="M334 232C400 234 424 290 388 334 392 386 332 412 286 390 240 412 192 408 164 392 178 372 190 350 196 330 262 330 318 296 334 232Z" fill="#35a7e8"/>
+<path d="M196 330C240 330 284 316 308 290 300 330 270 372 230 402 206 402 184 400 164 392 178 372 190 350 196 330Z" fill="#7a4fd0" opacity=".75"/>
+<g transform="translate(262 318) rotate(38)"><path d="M0 26C-30-4-30-48-20-78H20C30-48 30-4 0 26Z" fill="#18244a"/><path d="M-20-78H20L17-138H-17Z" fill="url(#f)"/><path d="M-17-138H17C26-200 16-280 0-310-16-280-26-200-17-138Z" fill="url(#h)"/></g>
+</svg>

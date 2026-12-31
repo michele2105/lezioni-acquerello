@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Lezioni di acquerello</title>
+<meta name="claude:search" content="App con videolezioni gratuite di acquerello in italiano, ordinate in otto tappe dai materiali alle tecniche avanzate. Si sceglie una tappa toccando un colore della scatola, si apre il video su YouTube e si segna come visto; i video sono raccolti anche per insegnante. Blu cobalto con una scatola di acquerelli. Altri nomi: corso di acquerello, videocorso.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f3fae">
+<meta name="apple-mobile-web-app-title" content="Acquerello">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1733);--ink:light-dark(#18244a,#eef1fb);--soft:light-dark(#4a5578,#b9c3e2);--line:light-dark(#d3daeb,#33406e);--blue:#1f3fae;--act:light-dark(#1f3fae,#a9bdff);--on:light-dark(#fff,#0f1733);--red:light-dark(#c62a22,#ff8a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}p{margin:0}
+.in{max-width:820px;margin:auto;padding-inline:20px}
+a,button,input{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding-block:28px 30px}
+h1{font-size:clamp(33px,8.6vw,48px)}
+header p{margin-top:8px}
+#tin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;padding:14px;border-radius:20px;background:linear-gradient(#fff,#dfe6f5);box-shadow:0 10px 0 #142c80}
+#tin button{position:relative;aspect-ratio:1/1.02;border:0;border-radius:12px;padding:0;overflow:hidden;background:#c9d2e6;box-shadow:inset 0 3px 7px #18244a66}
+#tin i{position:absolute;inset:6px 6px 30px;border-radius:9px;background:var(--c);opacity:.42}
+#tin u{position:absolute;inset:auto 6px 30px;border-radius:9px;background:var(--c);height:calc((100% - 36px)*var(--f));transition:height .5s}
+#tin span{position:absolute;inset:auto 0 0;padding:6px 2px;background:#fff;color:#18244a;font-size:14px;line-height:1.15;font-weight:700}
+#tin button[aria-pressed=true]{outline:4px solid #18244a}
+@media(min-width:640px){#tin button{aspect-ratio:1.5}}
+</style>
+<header id="top"><div class="in"><h1>Lezioni di acquerello</h1><p id="count"></p>
+<div id="tin" role="group" aria-label="Le tappe del percorso"></div></div></header>
+<main class="in">
+<style>
+#next{display:block;margin-top:28px;padding:16px 20px;border-radius:18px;background:var(--act);color:var(--on);text-decoration:none}
+#next b{display:block;font-size:21px;line-height:1.25}
+#inst{margin-top:16px;padding:16px 20px;border:2px solid var(--act);border-radius:18px}
+#inst button{margin-top:10px}
+.big{min-height:52px;padding:8px 22px;border:0;border-radius:26px;background:var(--act);color:var(--on);font-weight:700}
+h2{font-size:30px;margin-top:36px}
+h2+p{margin-top:8px;color:var(--soft)}
+.try{margin-top:16px;padding:14px 18px;border-radius:14px;background:light-dark(#fff0c2,#3b3317)}
+ul{list-style:none;margin:16px 0 0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+li a{display:block;padding:9px 0;text-decoration:none}
+li b{display:block;font-size:19px;line-height:1.28}
+li span{display:block;margin-top:3px;color:var(--soft);font-size:16px;line-height:1.35}
+li.ok b{color:var(--soft)}
+li button{width:48px;height:48px;border:0;border-radius:50%;background:none;padding:10px}
+li svg,nav svg{display:block;width:28px;height:28px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.seen[aria-pressed=true] svg{fill:var(--act);stroke:var(--act)}.seen[aria-pressed=true] path{stroke:var(--on)}.seen[aria-pressed=false] path{stroke:none}
+#go{margin-top:24px;width:100%}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{padding:18px 0;cursor:pointer;font-size:21px;font-weight:700}summary small{display:block;font-size:16px;font-weight:400;color:var(--soft)}
+details ul{margin:0}details>a{display:inline-block;padding:12px 0;color:var(--act);font-weight:700}
+#q{width:100%;height:54px;margin-top:28px;padding:0 20px;border:2px solid var(--line);border-radius:27px;background:var(--bg)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:820px;margin:auto}
+nav a{display:grid;justify-items:center;gap:2px;padding:9px 2px;font-size:15px;color:var(--soft);text-decoration:none}
+nav a[aria-current]{color:var(--act);font-weight:700}nav a[aria-current] svg{stroke:var(--act)}
+footer{margin-top:44px;color:var(--soft);font-size:16px}
+</style>
+<section id="v-percorso">
+<a id="next" target="_blank" rel="noopener"><span id="nl"></span><b id="nt"></b></a>
+<div id="inst" hidden><b>Metti l'app sul telefono</b><p id="how"></p><button class="big" id="add" hidden>Installa</button></div>
+<h2 id="st" tabindex="-1"></h2><p id="sd"></p><p class="try" id="se"></p><ul id="sl"></ul><button class="big" id="go"></button>
+</section>
+<section id="v-insegnanti" hidden><h2>Scegli chi seguire</h2><p>Se ti trovi bene con qualcuno, continua con le sue lezioni: sono in ordine, dalle più semplici.</p><div id="tl" style="margin-top:20px"></div></section>
+<section id="v-cerca" hidden><input id="q" type="search" placeholder="Cerca: fiori, mare, ombre…" aria-label="Cerca un video"><p id="qn" style="margin-top:14px;color:var(--soft)" aria-live="polite"></p><ul id="ql"></ul></section>
+<section id="v-preferiti" hidden><h2>I tuoi preferiti</h2><p id="fn"></p><ul id="fl"></ul></section>
+<footer>I video sono gratuiti, appartengono ai loro autori e si aprono su YouTube. Alcuni autori propongono anche corsi a pagamento, che qui non servono. Video visti e preferiti restano memorizzati solo su questo dispositivo.</footer>
+</main>
+<nav aria-label="Sezioni"><div>
+<a href="#percorso"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9c-2 2-6 1-7 1 0-1-1-5 1-7zM12 6l6 6"/></svg>Percorso</a>
+<a href="#insegnanti"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Insegnanti</a>
+<a href="#cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>Cerca</a>
+<a href="#preferiti"><svg viewBox="0 0 24 24"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg>Preferiti</a>
+</div></nav>
+<script>
+{
+// Tappe: nome breve, titolo, descrizione, esercizio, colore
+const S=[
+["Inizio","Primi passi","I materiali, la carta e il modo di tenere il pennello.","Riempi una pagina di segni: linee sottili, larghe, punti e virgole, cambiando solo la pressione della mano.","#f2b31b"],
+["Basi","Le tecniche di base","Stesura uniforme, sfumatura, bagnato su asciutto e bagnato su bagnato.","Dipingi quattro quadrati dello stesso colore: uno uniforme, uno sfumato, uno su carta umida e uno su carta bagnata. Poi confrontali.","#f07a24"],
+["Colore","Colore, luce e ombra","Mescolare i colori, tenerli luminosi e dare volume.","Dipingi una pera con un solo colore, lasciando bianca la parte in luce.","#d9342b"],
+["Natura","Foglie, fiori e frutta","I primi soggetti completi.","Scegli una foglia vera e dipingila due volte: una su carta asciutta e una su carta bagnata.","#3c9a4e"],
+["Paesaggi","Cieli e paesaggi","Nuvole, tramonti, alberi e neve.","Dipingi in dieci minuti il cielo che vedi dalla finestra, senza ritoccarlo.","#2b7fd6"],
+["Acqua","Mare e città","Onde, riflessi, barche e scorci urbani.","Dipingi una barca semplice e il suo riflesso, usando per il riflesso un colore più scuro e bordi mossi.","#17919c"],
+["Effetti","Tecniche speciali","Mascheratura, sale, sollevamento del colore e pittura in negativo.","Prova tre effetti su tre ritagli di carta e scrivi accanto come li hai ottenuti.","#7a4fd0"],
+["Avanzato","Soggetti complessi","Vetro, natura morta, botanica, animali e ritratti.","Scegli il soggetto che ti piace di più e dipingilo due volte, a una settimana di distanza.","#a32a6e"]];
+const F='Fantasvale',D='Davide Siddi',C='Cinzia Corbetta',A='Arte per Te',H='Shamila Art',M='Momarte',E='Emmanuele Cammarano',G='Giulia Watercolour',J='Ettore Maiotti',R='Elisa Marianini';
+// [tappa, id YouTube, titolo, nota, autore]
+const V=[
+[1,'vjkO3TSYk8c','I materiali necessari','Micro corso, lezione 1',M],
+[1,'0TgRDj1CsTw','I materiali per cominciare','Corso base, lezione 16',F],
+[1,'mK73-k3LIyg','Che cosa sapere sugli acquerelli','Panoramica della tecnica',A],
+[1,'H_Ysb_Hhsc8','Cinque modi di usare il pennello','Con esercizi da rifare',C],
+[1,'gXcBjgaMKN0','L\'unico pennello che serve davvero','Quale scegliere',D],
+[1,'LJ22Fb33ZyE','Carta di cellulosa o di cotone?','La stessa pera dipinta su due carte',C],
+[1,'BXpCAQm1tO8','Se la carta si imbarca','Come rimediare quando si ondula',D],
+[1,'G5jauLsxYbI','Preparare i colori e la tavolozza','Corso, lezione 38',F],
+[1,'aWOfSECcWok','Materiali e primi passi','Per veri principianti, lezione 1'],
+[2,'-AWTjrTSRaI','Bagnato su bagnato e su asciutto','Micro corso, lezione 2',M],
+[2,'hUbcjmGlhEo','La stesura piatta','Errori comuni ed esercizi'],
+[2,'7TU9ZMj3Za8','Sfumare i colori','Corso base, lezione 1',F],
+[2,'4E6z6jW6IXQ','Tre metodi per le sfumature','Dal più facile al più difficile',C],
+[2,'uQ0ZY6--Efk','Velature senza sbavature','Esercizi facili',D],
+[2,'5lp30iRgQa8','Velature e sfumature','Micro corso, lezione 3',M],
+[2,'mu4e8Fhxt_Y','Bagnato su bagnato, la base','Spiegazione breve','Cerchio di Giotto'],
+[2,'5i1V39tg4mI','Bagnato su bagnato senza paura','Come controllarlo',C],
+[2,'iVFZ80rp_vs','Tre modi per il bagnato su bagnato','Tutorial','La valigia delle nuvole'],
+[2,'qlSo5T2Bc4s','Tre trucchi per il bagnato su bagnato','Anche per correggere gli errori',D],
+[2,'9vTI0wpJ3t0','Le due tecniche in un dipinto','In pochi passaggi',D],
+[2,'iiurdlxMXU0','Tre errori da evitare','Per chi inizia',D],
+[2,'SfaHNgP-WTU','Lo sfondo senza errori','Tutorial',D],
+[2,'4E48rToy5NM','Le basi della tecnica','Su due tipi di carta'],
+[2,'qce0m7L2_qA','Le tecniche base','Tutorial','Jacopo Fo'],
+[3,'WJiBysz1ZK0','Ottenere i colori giusti','Con esercizio',D],
+[3,'N0_rfzjohR8','Evitare i colori spenti','Quattro segreti per principianti',D],
+[3,'-7JzG388eHc','Come fare il viola','Un po\' di teoria del colore',M],
+[3,'6fvO0hKLpDA','Un paesaggio con un solo tono','Corso, lezione 8',A],
+[3,'qGIwBrnmbNo','Una pera a velature','Consigli pratici ed esercizio',D],
+[3,'KbmPi-naRx0','Esercizio passo dopo passo','Acqua, colore e velature graduali',D],
+[3,'dYp_Fxkb68c','Dal grigio al colore','Per tutti i livelli',D],
+[3,'-hBe2ZWXXYU','Il metodo più veloce per imparare','Dal disegno alle ombre colorate',D],
+[4,'9WFanGjvTS8','Nove foglie facili','Per principianti',A],
+[4,'BFR6M_jk8O4','Due foglie autunnali','Corso base, lezione 5',F],
+[4,'bYY6H-vL0sI','Foglie autunnali facili','Tutorial',F],
+[4,'-xvOK_Ag1xo','Sette fiori facili','Per principianti',A],
+[4,'2FjxUe_Fayg','I papaveri','Con le due tecniche principali'],
+[4,'AR5Wp0r6Wv8','Le peonie','Con pochi colori',G],
+[4,'z4oStb2Y7q4','Due frutti facili','Bagnato su bagnato',A],
+[4,'dNwiiZgZsWg','L\'anguria','Per principianti'],
+[4,'iP64p30jjGs','Una clementina','Studio guidato, adatto a tutti',D],
+[4,'1sS2O-6fKxE','La melagrana','Tutorial',F],
+[4,'dTi4AwKEThU','Piante semplici e rilassanti','Tutorial facile',H],
+[4,'TELrbQ7yljI','La tua iniziale decorata','Per principianti',A],
+[4,'ZhnSwgUWwXM','I ghiaccioli','Corso, lezione 37',F],
+[4,'r006snihK0M','La corolla di un fiore','Corso base, lezione 10',F],
+[4,'oW8JlcSLego','Una rosa realistica','Corso, lezione 34',F],
+[5,'CqpJPbxgSMc','Un cielo con nuvole','Corso base, lezione 2',F],
+[5,'aFR8Er97fcQ','Le nuvole','Bagnato su bagnato',F],
+[5,'ZHPbid8-EV4','Un paesaggio facile facile','Passo passo','Alain Guidetti'],
+[5,'5AVBHrE_WGw','Tre paesaggi per iniziare','Per principianti assoluti'],
+[5,'128wYcnTg0M','Un paesaggio semplice','Tutorial',H],
+[5,'kp4WJWdBfcM','Tre tramonti semplicissimi','Tutorial facile',H],
+[5,'QFE6OHnw-ac','L\'effetto pioggia','In dieci minuti',H],
+[5,'Bs449cgXhtw','Un paesaggio completo','Prima puntata per LA3',F],
+[5,'BI__5rtNRwg','Un paesaggio con le matite acquerellabili','In pochi passaggi',D],
+[5,'BAF2rnRaObo','Un albero','Con un vecchio pennello'],
+[5,'NAt3W6NR4ug','Diversi tipi di alberi','Esecuzione veloce'],
+[5,'7ZAY7tp8R2A','La neve','Uno dei modi per dipingerla'],
+[5,'sRbai_EjdOA','La Via Lattea','Vista da una foresta',C],
+[6,'zcYuJbdw2rw','Cielo e mare','Atmosfera, profondità e riflessi',D],
+[6,'BvSdnpHjUG4','Le onde del mare','Tutorial',F],
+[6,'NYVVue5rKJc','La luce sull\'acqua','In poche mosse',F],
+[6,'AlZzLAX5ea4','I riflessi sull\'acqua','Tutorial',D],
+[6,'ADCmhpLFKc8','Mare, riflessi e barche','Un peschereccio, passo passo',D],
+[6,'O-9fLUwR6mM','Le onde con una tecnica diversa','Studio per un dipinto',D],
+[6,'amuLvN0rVjc','Grecia, riflessi sul mare','Paesaggio con rocce','Laura Sarra'],
+[6,'rzg1yPWaPPs','Barche e riflessi dal vero','Corso, lezione 1','Lorenzo Dotti'],
+[6,'_-fhd9OIu8w','Tramonto su Venezia','Con cinque colori','else-watercolors'],
+[6,'ywcSa5i20vs','Un imbarcadero di Venezia','Seconda lezione a Venezia',J],
+[6,'Rk-XFgwTRAA','Venezia: riflessi e architettura','Lezione pratica, parte 2'],
+[6,'pKzkRKXRvJY','Paesaggio con ponte','La prospettiva, lezione 1','Tatiana Smirnova'],
+[6,'jG0agaQ3Da4','Uno scorcio urbano','Prima di cinque parti'],
+[7,'42Sl8h0VFGk','Un quadro facile con la mascheratura','Tre tecniche insieme',A],
+[7,'nNZFlwzv_lA','I liquidi per mascheratura','Come si usano e quale scegliere'],
+[7,'q_O-oH5rSrU','Dieci effetti con la mascheratura','Tutorial',C],
+[7,'B2z8AzU9bak','Il lifting: sollevare il colore','Tecnica avanzata',C],
+[7,'H2TZyRpTkSY','Una galassia su tre carte','Tutorial',F],
+[7,'n-UtDWbupLw','La tecnica in negativo in 5 minuti','Dimostrazione'],
+[7,'vvN34K3n89c','Il negativo nel fogliame','Che cos\'è e come usarlo',H],
+[7,'lxr0fUpJLfo','Foglie in negativo','Studio','Marianna Bevilacqua'],
+[7,'jlQXA2zA_dA','Un gatto in negativo','Corso, lezione 36',F],
+[7,'gkeobeDla_U','L\'effetto legno','Venature e sfumature','Ilaria Elisa Torre'],
+[7,'ZqBRq8iEKTE','Un paesaggio sottomarino','Bagnato su bagnato in una sola seduta',E],
+[7,'OU9NF6P--1Q','Bordi netti e bordi sfumati','Esecuzione completa',E],
+[8,'q2lUDzB_Xwc','Dipingere il vetro','Tutorial',H],
+[8,'lKrw3uWucC4','Le trasparenze del vetro','Dimostrazione',R],
+[8,'-DPjMdOghcE','Natura morta con i cachi','Tutorial'],
+[8,'iQEvJTip_Mc','Natura morta dal vero','Lezione completa, 49 minuti',J],
+[8,'DrsrvOV7jdI','Botanica in stile nordico','Quadri semplici ed eleganti',A],
+[8,'q5tISGSqAO4','Acquerello botanico','Esempio di lezione'],
+[8,'cW900uwl15s','Acquerello botanico, seconda parte','Circa 50 minuti','Cecilia Marra'],
+[8,'RbYVfpM9AuE','Le piume in due modi','Corso, lezione 35',F],
+[8,'w14393VKgIU','Un pettirosso','Tutorial facile',H],
+[8,'gaaxe4Gi1O0','Il pelo degli animali','Dal bagnato ai dettagli'],
+[8,'JFUO7Ld_Isg','Una volpe','Da un corso dal vivo',E],
+[8,'UPhLjGuU9HQ','I colori dell\'incarnato','La ricerca del colore','Alberto Repetti'],
+[8,'UmPSr5N80DE','Un occhio realistico','Tutorial',H],
+[8,'TDiPwg-ly0I','Un ritratto senza sapere l\'anatomia','Prima parte',D],
+[8,'21BcOvYJUuo','Un ritratto maschile','In pochi passaggi',H],
+[8,'eSKFL6qC-Vk','Dipingere un volto','Tutti i passaggi, lezione 6'],
+[8,'JUuyI5FwZDI','Dipingere volti','Dimostrazione','Andrea Mancini']];
+const T=[[F,'https://www.youtube.com/channel/UCGfdHcCgzfsCqGk20IRF4ew'],[D,'https://www.youtube.com/@DavideSiddi'],[C,'https://www.youtube.com/@Viaggionellacquerello'],[A,'https://www.youtube.com/playlist?list=PLy0HGo5jjb9QcIn30ei2YCPr00fK9lNeg'],[H,'https://www.youtube.com/playlist?list=PLGBjd18j33iXR17HKdvN6P5jiuczvFCBQ'],[M,'https://www.youtube.com/channel/UCt7MNfQKim_kIY3o90GCxvQ/videos'],[E,'']];
+const $=i=>document.getElementById(i),url=i=>'https://www.youtube.com/watch?v='+i,all=(s,f)=>document.querySelectorAll(s).forEach(f);
+const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch{return[]}};
+const L={seen:load('acquerello-visti'),fav:load('acquerello-preferiti')},key={seen:'acquerello-visti',fav:'acquerello-preferiti'};
+const has=(k,i)=>L[k].includes(i),of=n=>V.filter(v=>v[0]===n),done=a=>a.filter(v=>has('seen',v[1])).length;
+const HE='<svg viewBox="0 0 24 24"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg>',CK='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12l4 4 6-7"/></svg>';
+const row=(v,who)=>`<li data-i="${v[1]}"><a href="${url(v[1])}" target="_blank" rel="noopener"><b>${v[2]}</b><span>${who&&v[4]?v[4]+'. ':''}${v[3]}</span></a><button class="fav" data-k="fav" aria-label="Preferito: ${v[2]}">${HE}</button><button class="seen" data-k="seen" aria-label="Visto: ${v[2]}">${CK}</button></li>`;
+const first=V.find(v=>!has('seen',v[1]));let cur=first?first[0]:1;
+$('tin').innerHTML=S.map((s,n)=>`<button data-n="${n+1}" style="--c:${s[4]}"><i></i><u></u><span>${s[0]}</span></button>`).join('');
+const main=T.map(t=>t[0]),grp=(n,a,u,sub)=>`<details><summary>${n}<small>${a.length} video${sub}</small></summary><ul>${a.map(v=>row(v,!u&&sub)).join('')}</ul>${u?`<a href="${u}" target="_blank" rel="noopener">Altri suoi video su YouTube</a>`:''}</details>`;
+$('tl').innerHTML=T.map(([n,u])=>grp(n,V.filter(v=>v[4]===n),u,'')).join('')+grp('Altri insegnanti',V.filter(v=>!main.includes(v[4])),'',' di autori diversi');
+const marks=()=>all('li[data-i]',l=>{const i=l.dataset.i;l.classList.toggle('ok',has('seen',i));l.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',has(b.dataset.k,i)))});
+const draw=()=>{
+ all('#tin button',b=>{const a=of(+b.dataset.n),d=done(a);b.setAttribute('aria-pressed',+b.dataset.n===cur);b.style.setProperty('--f',d/a.length);b.setAttribute('aria-label',`Tappa ${b.dataset.n}: ${S[b.dataset.n-1][1]}, ${d} visti su ${a.length}`)});
+ const t=done(V),n=V.find(v=>!has('seen',v[1]));
+ $('count').textContent=t?`${t} ${t===1?'video visto':'video visti'} su ${V.length}`:`${V.length} video gratuiti in 8 tappe. Tocca un colore per iniziare.`;
+ $('nl').textContent=!n?'Percorso completato!':t?'Il prossimo video':'Comincia da qui';$('nt').textContent=n?n[2]:'Rivedi il primo video';$('next').href=url((n||V[0])[1]);
+ const s=S[cur-1];$('st').textContent=s[1];$('sd').textContent=s[2];$('se').innerHTML='<b>Prova tu.</b> '+s[3];$('sl').innerHTML=of(cur).map(v=>row(v,1)).join('');
+ $('go').textContent=cur<8?'Vai alla tappa: '+S[cur][1]:'Torna alla prima tappa';
+ const f=V.filter(v=>has('fav',v[1]));$('fn').textContent=f.length?'I video che vuoi ritrovare in fretta.':'Tocca il cuore accanto a un video per ritrovarlo qui.';$('fl').innerHTML=f.map(v=>row(v,1)).join('');
+ marks();
+};
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const find=()=>{const w=plain($('q').value).split(/\s+/).filter(Boolean),r=w.length?V.filter(v=>{const t=plain([v[2],v[3],v[4]||'',S[v[0]-1][1],S[v[0]-1][2]].join(' '));return w.every(x=>t.includes(x)||(x.length>4&&t.includes(x.slice(0,-1))))}):V;
+ $('qn').textContent=!w.length?'Tutti i video':r.length?`${r.length} ${r.length===1?'video trovato':'video trovati'}`:'Nessun video trovato. Prova con una parola più semplice.';$('ql').innerHTML=r.map(v=>row(v,1)).join('');marks()};
+const tab=()=>{const h=location.hash.slice(1),v=['percorso','insegnanti','cerca','preferiti'].includes(h)?h:'percorso';
+ all('main>section',s=>s.hidden=s.id!=='v-'+v);all('nav a',a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('tin').hidden=v!=='percorso';scrollTo(0,0)};
+const stage=n=>{cur=n;draw();$('st').scrollIntoView({block:'start'});$('st').focus({preventScroll:true})};
+$('tin').onclick=e=>{const b=e.target.closest('button');if(b)stage(+b.dataset.n)};
+$('go').onclick=()=>stage(cur%8+1);
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const k=b.dataset.k,i=b.closest('li').dataset.i,box=b.closest('ul').id;
+ L[k]=has(k,i)?L[k].filter(x=>x!==i):[...L[k],i];try{localStorage.setItem(key[k],JSON.stringify(L[k]))}catch{}draw();document.querySelector(`#${box||'x'} li[data-i="${i}"] .${k}`)?.focus({preventScroll:true})});
+$('q').oninput=find;addEventListener('hashchange',tab);
+find();draw();tab();
+// Installazione: solo dove l'app ha un indirizzo proprio
+if(/\.github\.io$|^localhost$/.test(location.hostname)){
+ const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.append(m);
+ navigator.serviceWorker?.register('sw.js').catch(()=>{});
+ const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+ if(!app){const ios=/iPhone|iPad/.test(navigator.userAgent);$('inst').hidden=false;
+  $('how').textContent=ios?'In Safari tocca Condividi, poi «Aggiungi alla schermata Home».':'Apri il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home».';
+  let p;addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;$('how').textContent='Avrai la sua icona accanto alle altre app.';$('add').hidden=false});
+  $('add').onclick=()=>{p?.prompt();$('add').hidden=true};addEventListener('appinstalled',()=>$('inst').hidden=true)}
+}
+}
+</script>
+</body>
+</html>
