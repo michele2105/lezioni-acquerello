@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lezioni di acquerello</title>
-<meta name="claude:search" content="App con videolezioni gratuite di acquerello in italiano, ordinate in otto tappe dai materiali alle tecniche avanzate. Si sceglie una tappa toccando un colore della scatola, si guarda il video e lo si segna come visto; i video sono raccolti anche per insegnante. Blu cobalto con una scatola di acquerelli. Altri nomi: corso di acquerello, videocorso.">
+<meta name="claude:search" content="App con videolezioni gratuite di acquerello in italiano, con un percorso per chi ha già qualche base: poche lezioni essenziali e un quadro da dipingere per ogni tappa, più un diario con le foto dei lavori. Si sceglie una tappa toccando un colore della scatola, si guarda il video e lo si segna come visto; i video sono raccolti anche per insegnante. Blu cobalto con una scatola di acquerelli. Altri nomi: corso di acquerello, videocorso.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1f3fae">
 <meta name="apple-mobile-web-app-title" content="Acquerello">
@@ -46,7 +46,6 @@ header p{margin-top:8px}
 .big{min-height:52px;padding:8px 22px;border:0;border-radius:26px;background:var(--act);color:var(--on);font-weight:700}
 h2{font-size:30px;margin-top:36px}
 h2+p{margin-top:8px;color:var(--soft)}
-.try{margin-top:16px;padding:14px 18px;border-radius:14px;background:light-dark(#fff0c2,#3b3317)}
 ul{list-style:none;margin:16px 0 0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
 li a{display:block;padding:9px 0;text-decoration:none}
@@ -57,26 +56,41 @@ li button{width:48px;height:48px;border:0;border-radius:50%;background:none;padd
 li svg,nav svg{display:block;width:28px;height:28px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
 .seen[aria-pressed=true] svg{fill:var(--act);stroke:var(--act)}.seen[aria-pressed=true] path{stroke:var(--on)}.seen[aria-pressed=false] path{stroke:none}
-#go{margin-top:24px;width:100%}
+#go{margin-top:28px;width:100%}
+h3{font-size:22px;line-height:1.2;margin:30px 0 0}h3+ul{margin-top:10px}
+.line{min-height:48px;padding:8px 20px;border:2px solid var(--act);border-radius:26px;background:none;color:var(--act);font-weight:700}
+#sk{margin-top:16px}#sx{margin-top:22px}
+#pj{margin-top:30px;padding:22px 20px;border-radius:20px;background:light-dark(#fff0c2,#3b3317);scroll-margin-top:12px}
+#pj h3{margin:0;font:400 26px/1.15 "Young Serif",Georgia,serif}#pj p{margin-top:8px}
+#pj ol{margin:14px 0 0;padding-left:1.3em}#pj li{display:list-item;border:0;padding:5px 0 5px 4px}
+#pj .bt,.card .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#pj img,.card img{display:block;width:100%;border-radius:12px;margin-top:16px}
+.card{padding:22px 0;border-top:1px solid var(--line)}.card h3{margin:0}.card p{color:var(--soft);margin-top:4px}
+#dl{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
 summary{padding:18px 0;cursor:pointer;font-size:21px;font-weight:700}summary small{display:block;font-size:16px;font-weight:400;color:var(--soft)}
 details ul{margin:0}details>a{display:inline-block;padding:12px 0;color:var(--act);font-weight:700}
 #q{width:100%;height:54px;margin-top:28px;padding:0 20px;border:2px solid var(--line);border-radius:27px;background:var(--bg)}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:820px;margin:auto}
-nav a{display:grid;justify-items:center;gap:2px;padding:9px 2px;font-size:15px;color:var(--soft);text-decoration:none}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:820px;margin:auto}
+nav a{display:grid;justify-items:center;gap:2px;padding:9px 0;font-size:14px;color:var(--soft);text-decoration:none}
 nav a[aria-current]{color:var(--act);font-weight:700}nav a[aria-current] svg{stroke:var(--act)}
 footer{margin-top:44px;color:var(--soft);font-size:16px}
 </style>
 <section id="v-percorso">
 <a id="next" target="_blank" rel="noopener"><span id="nl"></span><b id="nt"></b></a>
 <div id="inst" hidden><b>Metti l'app sul telefono</b><p id="how"></p><button class="big" id="add" hidden>Installa</button></div>
-<h2 id="st" tabindex="-1"></h2><p id="sd"></p><p class="try" id="se"></p><ul id="sl"></ul><button class="big" id="go"></button>
+<h2 id="st" tabindex="-1"></h2><p id="sd"></p><button class="line" id="sk"></button>
+<h3 id="sh">Lezioni essenziali</h3><ul id="sl"></ul>
+<details id="sx"><summary>Per approfondire<small id="sn"></small></summary><ul id="sm"></ul></details>
+<div id="pj"><h3 id="pjt" tabindex="-1"></h3><p id="pjm"></p><ol id="pjs"></ol><img id="pji" alt="Il tuo quadro" hidden><div class="bt"><button class="big" id="pjd"></button><button class="line" id="pjf"></button></div></div>
+<button class="line" id="go"></button><input type="file" id="ph" accept="image/*" hidden>
 </section>
 <section id="v-insegnanti" hidden><h2>Scegli chi seguire</h2><p>Se ti trovi bene con qualcuno, continua con le sue lezioni: sono in ordine, dalle più semplici.</p><div id="tl" style="margin-top:20px"></div></section>
+<section id="v-diario" hidden><h2>Il tuo diario</h2><p>Un quadro per ogni tappa. Le foto restano solo su questo dispositivo: tieni gli originali in galleria.</p><p id="de" role="status" style="color:var(--red)"></p><div id="dl"></div></section>
 <section id="v-cerca" hidden><input id="q" type="search" placeholder="Cerca: fiori, mare, ombre…" aria-label="Cerca un video"><p id="qn" style="margin-top:14px;color:var(--soft)" aria-live="polite"></p><ul id="ql"></ul></section>
 <section id="v-preferiti" hidden><h2>I tuoi preferiti</h2><p id="fn"></p><ul id="fl"></ul></section>
-<footer>I video sono gratuiti, appartengono ai loro autori e provengono da YouTube. Alcuni autori propongono anche corsi a pagamento, che qui non servono. Video visti e preferiti restano memorizzati solo su questo dispositivo.</footer>
+<footer>I video sono gratuiti, appartengono ai loro autori e provengono da YouTube. Alcuni autori propongono anche corsi a pagamento, che qui non servono. Video visti, preferiti e diario restano memorizzati solo su questo dispositivo.</footer>
 </main>
 <style>
 dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
@@ -94,21 +108,32 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;
 <nav aria-label="Sezioni"><div>
 <a href="#percorso"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9c-2 2-6 1-7 1 0-1-1-5 1-7zM12 6l6 6"/></svg>Percorso</a>
 <a href="#insegnanti"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Insegnanti</a>
+<a href="#diario"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M4 18l5-6 4 4 3-3 4 5"/></svg>Diario</a>
 <a href="#cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>Cerca</a>
 <a href="#preferiti"><svg viewBox="0 0 24 24"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg>Preferiti</a>
 </div></nav>
 <script>
 {
-// Tappe: nome breve, titolo, descrizione, esercizio, colore
+// Tappe: nome breve, titolo, descrizione, colore, lezioni essenziali
 const S=[
-["Inizio","Primi passi","I materiali, la carta e il modo di tenere il pennello.","Riempi una pagina di segni: linee sottili, larghe, punti e virgole, cambiando solo la pressione della mano.","#f2b31b"],
-["Basi","Le tecniche di base","Stesura uniforme, sfumatura, bagnato su asciutto e bagnato su bagnato.","Dipingi quattro quadrati dello stesso colore: uno uniforme, uno sfumato, uno su carta umida e uno su carta bagnata. Poi confrontali.","#f07a24"],
-["Colore","Colore, luce e ombra","Mescolare i colori, tenerli luminosi e dare volume.","Dipingi una pera con un solo colore, lasciando bianca la parte in luce.","#d9342b"],
-["Natura","Foglie, fiori e frutta","I primi soggetti completi.","Scegli una foglia vera e dipingila due volte: una su carta asciutta e una su carta bagnata.","#3c9a4e"],
-["Paesaggi","Cieli e paesaggi","Nuvole, tramonti, alberi e neve.","Dipingi in dieci minuti il cielo che vedi dalla finestra, senza ritoccarlo.","#2b7fd6"],
-["Acqua","Mare e città","Onde, riflessi, barche e scorci urbani.","Dipingi una barca semplice e il suo riflesso, usando per il riflesso un colore più scuro e bordi mossi.","#17919c"],
-["Effetti","Tecniche speciali","Mascheratura, sale, sollevamento del colore e pittura in negativo.","Prova tre effetti su tre ritagli di carta e scrivi accanto come li hai ottenuti.","#7a4fd0"],
-["Avanzato","Soggetti complessi","Vetro, natura morta, botanica, animali e ritratti.","Scegli il soggetto che ti piace di più e dipingilo due volte, a una settimana di distanza.","#a32a6e"]];
+["Materiali","Materiali e carta","Tappa facoltativa: tornaci quando devi comprare qualcosa o la carta ti fa arrabbiare.","#f2b31b",['LJ22Fb33ZyE','H_Ysb_Hhsc8']],
+["Ripasso","Ripasso veloce","Le basi che forse conosci già, con gli errori da togliere. Se il cielo sfumato qui sotto ti riesce, vai avanti.","#f07a24",['iiurdlxMXU0','uQ0ZY6--Efk','4E6z6jW6IXQ','5i1V39tg4mI']],
+["Colore","Colore, luce e ombra","Il salto più grande per chi ha già le basi: colori luminosi e volume.","#d9342b",['WJiBysz1ZK0','N0_rfzjohR8','qGIwBrnmbNo','dYp_Fxkb68c']],
+["Natura","Foglie, fiori e frutta","Soggetti piccoli, da finire in un pomeriggio.","#3c9a4e",['BFR6M_jk8O4','-xvOK_Ag1xo','AR5Wp0r6Wv8','iP64p30jjGs']],
+["Paesaggi","Cieli e paesaggi","Nuvole, tramonti, pioggia e notti stellate.","#2b7fd6",['CqpJPbxgSMc','kp4WJWdBfcM','QFE6OHnw-ac','sRbai_EjdOA']],
+["Acqua","Mare e città","Riflessi, barche e un tramonto a Venezia.","#17919c",['zcYuJbdw2rw','AlZzLAX5ea4','ADCmhpLFKc8','_-fhd9OIu8w']],
+["Effetti","Tecniche speciali","Mascheratura, colore sollevato, sale e pittura in negativo.","#7a4fd0",['42Sl8h0VFGk','B2z8AzU9bak','H2TZyRpTkSY','vvN34K3n89c']],
+["Avanzato","Soggetti complessi","Vetro, piume, animali e un primo ritratto.","#a32a6e",['RbYVfpM9AuE','w14393VKgIU','q2lUDzB_Xwc','TDiPwg-ly0I']]];
+// Quadri: titolo, occorrente, passi
+const P=[
+["La carta dei tuoi colori","Tutti i tuoi colori e un foglio per acquerello.",["Disegna a matita una fila di tre quadretti per ogni colore.","Nel primo stendi il colore intenso, con poca acqua.","Nel secondo aggiungi acqua, nel terzo ancora di più.","Lascia asciugare: il colore schiarisce, ed è questa la tinta vera.","Scrivi accanto il nome del colore e tieni il foglio vicino quando dipingi."]],
+["Un cielo sfumato con una collina","Un cartoncino da acquerello piegato a biglietto, un blu e un verde.",["Fissa il foglio con il nastro di carta, così resta un bordo bianco.","Bagna la zona del cielo: deve essere lucida, senza pozze.","Stendi il blu dall'alto e aggiungi acqua scendendo, fino quasi al bianco.","Aspetta che sia del tutto asciutto.","Dipingi una collina con il verde diluito e, quando è asciutta, una seconda più scura davanti.","Togli il nastro piano, tirandolo verso l'esterno."]],
+["Una pera con la sua ombra","Una pera vera vicino a una finestra, un giallo, un rosso e un blu.",["Disegna il contorno leggero e segna dove cade la luce più forte.","Stendi un giallo chiaro su tutta la pera, lasciando bianco quel punto.","Quando è asciutto, passa un secondo strato solo sul lato in ombra.","Mescola giallo e un po' di blu per la zona più scura, poi ammorbidisci il bordo con il pennello umido.","Dipingi l'ombra sul tavolo con blu e una punta di rosso: scura vicino alla pera, più chiara lontano.","Aggiungi il picciolo."]],
+["Un biglietto con un ramo di foglie","Un cartoncino, due verdi e un colore caldo.",["Traccia un ramo curvo con la punta del pennello.","Fai ogni foglia con un gesto solo: punta, premi, solleva.","Mentre alcune foglie sono bagnate, tocca la punta con il colore caldo e lascialo correre.","Fai qualche foglia più pallida: sembrerà più lontana.","Quando è asciutto, aggiungi poche venature sottili.","Scrivi una dedica e regalalo."]],
+["Un tramonto con gli alberi","Un giallo, un rosso o rosa, un blu e un colore scuro.",["Bagna tutto il cielo.","Metti il giallo vicino all'orizzonte e il rosa subito sopra, facendoli toccare.","Aggiungi il blu in alto. Tienilo lontano dal giallo, altrimenti diventa verde.","Fai asciugare del tutto.","Dipingi in scuro la linea del terreno e tre o quattro alberi di altezze diverse.","Aggiungi i rami sottili con la punta del pennello."]],
+["Una barca e il suo riflesso","Due blu, un colore vivace per la barca e un marrone.",["Disegna una barca semplice e la linea dell'acqua.","Dipingi cielo e mare chiari, girando intorno alla barca.","Colora la barca con la tinta vivace e, da asciutta, scurisci un lato.","Sotto la barca ripeti gli stessi colori, un po' più scuri e a tratti orizzontali.","Lascia qualche riga chiara tra un tratto e l'altro: è l'acqua che si muove.","Finisci con poche onde, più grandi in basso e più piccole lontano."]],
+["Betulle nella neve","Nastro di carta, sale grosso, un blu e un viola.",["Strappa il nastro per il lungo e incolla tre o quattro strisce verticali: saranno i tronchi.","Bagna lo sfondo e stendi blu e viola, lasciando quasi bianca la parte bassa.","Quando il colore è ancora lucido ma senza pozze, spargi pochi grani di sale.","Aspetta che sia asciutto, poi togli il sale e il nastro.","Ombreggia un lato dei tronchi con blu molto diluito.","Aggiungi i segni scuri della corteccia, corti e irregolari."]],
+["Un fiore in un vasetto di vetro","Un vasetto vero con un fiore e un foglio più grande del solito.",["Osserva il vasetto e segna a matita le zone bianche: sono i riflessi, non vanno dipinte.","Dipingi prima il fiore, dal petalo più chiaro.","Stendi sullo sfondo un colore tenue e fallo passare anche dentro il vetro.","Dipingi il gambo spezzandolo dove entra nell'acqua.","Scurisci solo pochi punti: il bordo, il fondo e la linea dell'acqua.","Aggiungi l'ombra sul tavolo, con una macchia di luce al centro."]]];
 const F='Fantasvale',D='Davide Siddi',C='Cinzia Corbetta',A='Arte per Te',H='Shamila Art',M='Momarte',E='Emmanuele Cammarano',G='Giulia Watercolour',J='Ettore Maiotti',R='Elisa Marianini';
 // [tappa, id YouTube, titolo, nota, autore]
 const V=[
@@ -217,35 +242,61 @@ const V=[
 const T=[[F,'https://www.youtube.com/playlist?list=UUGfdHcCgzfsCqGk20IRF4ew'],[D,'https://www.youtube.com/playlist?list=PLQ9f6bsz871m9qvWZjy-DlhuD71xJ5lxZ'],[C,'https://www.youtube.com/playlist?list=UUT-a-eei6ZzK_XvEIf4nVHQ'],[A,'https://www.youtube.com/playlist?list=PLy0HGo5jjb9QcIn30ei2YCPr00fK9lNeg'],[H,'https://www.youtube.com/playlist?list=PLGBjd18j33iXR17HKdvN6P5jiuczvFCBQ'],[M,'https://www.youtube.com/playlist?list=UUt7MNfQKim_kIY3o90GCxvQ'],[E,'']];
 const $=i=>document.getElementById(i),url=i=>'https://www.youtube.com/watch?v='+i,all=(s,f)=>document.querySelectorAll(s).forEach(f);
 const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch{return[]}};
-const L={seen:load('acquerello-visti'),fav:load('acquerello-preferiti')},key={seen:'acquerello-visti',fav:'acquerello-preferiti'};
-const has=(k,i)=>L[k].includes(i),of=n=>V.filter(v=>v[0]===n),done=a=>a.filter(v=>has('seen',v[1])).length;
+const key={seen:'acquerello-visti',fav:'acquerello-preferiti',art:'acquerello-dipinti',skip:'acquerello-saltate'},L=Object.fromEntries(Object.entries(key).map(([k,v])=>[k,load(v)]));
+const has=(k,i)=>L[k].includes(i),of=n=>V.filter(v=>v[0]===n),done=a=>a.filter(v=>has('seen',v[1])).length,ess=n=>S[n-1][4].map(i=>V.find(v=>v[1]===i));
+const flip=(k,i)=>{L[k]=has(k,i)?L[k].filter(x=>x!==i):[...L[k],i];try{localStorage.setItem(key[k],JSON.stringify(L[k]))}catch{}};
+const fill=n=>has('skip',n)?1:done(ess(n))/ess(n).length/2+(has('art',n)?.5:0),WAY=[2,3,4,5,6,7,8],todo=()=>WAY.find(n=>fill(n)<1);
 const HE='<svg viewBox="0 0 24 24"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg>',CK='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12l4 4 6-7"/></svg>';
 const row=(v,who)=>`<li data-i="${v[1]}"><a href="${url(v[1])}" target="_blank" rel="noopener"><b>${v[2]}</b><span>${who&&v[4]?v[4]+'. ':''}${v[3]}</span></a><button class="fav" data-k="fav" aria-label="Preferito: ${v[2]}">${HE}</button><button class="seen" data-k="seen" aria-label="Visto: ${v[2]}">${CK}</button></li>`;
-const first=V.find(v=>!has('seen',v[1]));let cur=first?first[0]:1;
-$('tin').innerHTML=S.map((s,n)=>`<button data-n="${n+1}" style="--c:${s[4]}"><i></i><u></u><span>${s[0]}</span></button>`).join('');
+let cur=todo()||8;const pics={};
+$('tin').innerHTML=S.map((s,n)=>`<button data-n="${n+1}" style="--c:${s[3]}"><i></i><u></u><span>${s[0]}</span></button>`).join('');
 const main=T.map(t=>t[0]),grp=(n,a,u,sub)=>`<details><summary>${n}<small>${a.length} video${sub}</small></summary><ul>${a.map(v=>row(v,!u&&sub)).join('')}</ul>${u?`<a href="${u}" target="_blank" rel="noopener">Guarda altri suoi video</a>`:''}</details>`;
 $('tl').innerHTML=T.map(([n,u])=>grp(n,V.filter(v=>v[4]===n),u,'')).join('')+grp('Altri insegnanti',V.filter(v=>!main.includes(v[4])),'',' di autori diversi');
 const marks=()=>all('li[data-i]',l=>{const i=l.dataset.i;l.classList.toggle('ok',has('seen',i));l.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',has(b.dataset.k,i)))});
 const draw=()=>{
- all('#tin button',b=>{const a=of(+b.dataset.n),d=done(a);b.setAttribute('aria-pressed',+b.dataset.n===cur);b.style.setProperty('--f',d/a.length);b.setAttribute('aria-label',`Tappa ${b.dataset.n}: ${S[b.dataset.n-1][1]}, ${d} visti su ${a.length}`)});
- const t=done(V),n=V.find(v=>!has('seen',v[1]));
- $('count').textContent=t?`${t} ${t===1?'video visto':'video visti'} su ${V.length}`:`${V.length} video gratuiti in 8 tappe. Tocca un colore per iniziare.`;
- $('nl').textContent=!n?'Percorso completato!':t?'Il prossimo video':'Comincia da qui';$('nt').textContent=n?n[2]:'Rivedi il primo video';$('next').href=url((n||V[0])[1]);
- const s=S[cur-1];$('st').textContent=s[1];$('sd').textContent=s[2];$('se').innerHTML='<b>Prova tu.</b> '+s[3];$('sl').innerHTML=of(cur).map(v=>row(v,1)).join('');
- $('go').textContent=cur<8?'Vai alla tappa: '+S[cur][1]:'Torna alla prima tappa';
+ all('#tin button',b=>{const n=+b.dataset.n,q=fill(n);b.setAttribute('aria-pressed',n===cur);b.style.setProperty('--f',q);b.setAttribute('aria-label',`${S[n-1][1]}, completata al ${Math.round(q*100)} per cento`)});
+ const e=WAY.flatMap(ess),d=done(e),q=WAY.filter(n=>has('art',n)).length,n=todo(),v=n&&ess(n).find(x=>!has('seen',x[1]));
+ $('count').textContent=d||q?`Lezioni ${d} su ${e.length}, quadri ${q} su ${WAY.length}`:`${WAY.length} quadri da dipingere, con poche lezioni per arrivarci.`;
+ $('nl').textContent=!n?'Percorso completato!':v?(d||q?'La prossima lezione':'Comincia da qui'):'Adesso tocca a te: dipingi';
+ $('nt').textContent=!n?'Guarda i tuoi quadri':v?v[2]:P[n-1][0];
+ const x=$('next');x.href=!n?'#diario':v?url(v[1]):'#percorso';x.dataset.p=n&&!v?n:'';v?x.target='_blank':x.removeAttribute('target');
+ const s=S[cur-1],more=of(cur).filter(v=>!s[4].includes(v[1]));$('st').textContent=s[1];$('sd').textContent=s[2];
+ $('sk').hidden=cur>3;$('sk').textContent=has('skip',cur)?'Tappa saltata. Riaprila':'La so già: salta la tappa';
+ $('sl').innerHTML=ess(cur).map(v=>row(v,1)).join('');$('sm').innerHTML=more.map(v=>row(v,1)).join('');$('sn').textContent=`${more.length} video in più, se l'argomento ti piace`;
+ const o=P[cur-1],ok=has('art',cur);$('pjt').textContent='Il tuo quadro: '+o[0].charAt(0).toLowerCase()+o[0].slice(1);$('pjm').innerHTML='<b>Ti serve:</b> '+o[1].charAt(0).toLowerCase()+o[1].slice(1);$('pjs').innerHTML=o[2].map(t=>`<li>${t}</li>`).join('');
+ $('pjd').textContent=ok?'Dipinto ✓':'L\'ho dipinto';$('pjd').setAttribute('aria-pressed',ok);$('pjf').textContent=pics[cur]?'Cambia foto':'Aggiungi una foto';$('pji').hidden=!pics[cur];if(pics[cur])$('pji').src=pics[cur];else $('pji').removeAttribute('src');
+ $('go').textContent=cur<8?'Vai alla tappa: '+S[cur][1]:'Vai a materiali e carta';
+ $('dl').innerHTML=P.map((o,i)=>{const n=i+1;return `<div class="card" data-n="${n}"><h3>${o[0]}</h3><p>${S[i][1]}${has('art',n)?'. Dipinto ✓':''}</p>${pics[n]?`<img src="${pics[n]}" alt="${o[0]}">`:''}<div class="bt"><button class="line" data-a="foto">${pics[n]?'Cambia foto':'Aggiungi una foto'}</button>${pics[n]?'<button class="line" data-a="via">Togli foto</button>':'<button class="line" data-a="vai">Come si dipinge</button>'}</div></div>`}).join('');
  const f=V.filter(v=>has('fav',v[1]));$('fn').textContent=f.length?'I video che vuoi ritrovare in fretta.':'Tocca il cuore accanto a un video per ritrovarlo qui.';$('fl').innerHTML=f.map(v=>row(v,1)).join('');
  marks();
 };
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const find=()=>{const w=plain($('q').value).split(/\s+/).filter(Boolean),r=w.length?V.filter(v=>{const t=plain([v[2],v[3],v[4]||'',S[v[0]-1][1],S[v[0]-1][2]].join(' '));return w.every(x=>t.includes(x)||(x.length>4&&t.includes(x.slice(0,-1))))}):V;
  $('qn').textContent=!w.length?'Tutti i video':r.length?`${r.length} ${r.length===1?'video trovato':'video trovati'}`:'Nessun video trovato. Prova con una parola più semplice.';$('ql').innerHTML=r.map(v=>row(v,1)).join('');marks()};
-const tab=()=>{const h=location.hash.slice(1),v=['percorso','insegnanti','cerca','preferiti'].includes(h)?h:'percorso';
+const tab=()=>{const h=location.hash.slice(1),v=['percorso','insegnanti','diario','cerca','preferiti'].includes(h)?h:'percorso';
  all('main>section',s=>s.hidden=s.id!=='v-'+v);all('nav a',a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('tin').hidden=v!=='percorso';scrollTo(0,0)};
-const stage=n=>{cur=n;draw();$('st').scrollIntoView({block:'start'});$('st').focus({preventScroll:true})};
+const stage=n=>{cur=n;$('sx').open=false;draw();$('st').scrollIntoView({block:'start'});$('st').focus({preventScroll:true})};
 $('tin').onclick=e=>{const b=e.target.closest('button');if(b)stage(+b.dataset.n)};
 $('go').onclick=()=>stage(cur%8+1);
+$('sk').onclick=()=>{const n=cur;flip('skip',n);has('skip',n)?stage(n+1):draw()};
+const paint=n=>{if(location.hash&&location.hash!=='#percorso'){history.pushState(null,'','#percorso');tab()}cur=n;draw();$('pj').scrollIntoView();$('pjt').focus({preventScroll:true})};
+$('next').addEventListener('click',e=>{const n=+$('next').dataset.p;if(n){e.preventDefault();paint(n)}});
+$('pjd').onclick=()=>{flip('art',cur);draw()};
+// Diario: le foto, rimpicciolite, restano nel database del browser
+let who=0;const DB=new Promise((ok,no)=>{try{const q=indexedDB.open('acquerello',1);q.onupgradeneeded=()=>q.result.createObjectStore('foto');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(x){no(x)}});
+const st=async(m,f)=>{const t=(await DB).transaction('foto',m),q=f(t.objectStore('foto'));return new Promise((ok,no)=>{t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+const pick=n=>{who=n;$('ph').value='';$('ph').click()};
+$('pjf').onclick=()=>pick(cur);
+$('ph').onchange=async()=>{const f=$('ph').files[0],n=who;if(!f)return;$('de').textContent='';try{
+ const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+ const j=c.toDataURL('image/jpeg',.85);await st('readwrite',o=>o.put(j,n));pics[n]=j;if(!has('art',n))flip('art',n);navigator.storage?.persist?.().catch(()=>{});draw()
+ }catch{$('de').textContent='Non è stato possibile salvare la foto. Prova con un\'altra immagine.';location.hash='diario'}};
+$('dl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const n=+b.closest('.card').dataset.n;
+ if(b.dataset.a==='foto')pick(n);else if(b.dataset.a==='vai')paint(n);
+ else if(b.dataset.s){try{await st('readwrite',o=>o.delete(n));delete pics[n];draw()}catch{$('de').textContent='Non è stato possibile togliere la foto.'}}else{b.dataset.s=1;b.textContent='Tocca ancora per togliere'}};
+P.forEach((o,i)=>st('readonly',t=>t.get(i+1)).then(j=>{if(j){pics[i+1]=j;draw()}}).catch(()=>{}));
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const k=b.dataset.k,i=b.closest('li').dataset.i,box=b.closest('ul').id;
- L[k]=has(k,i)?L[k].filter(x=>x!==i):[...L[k],i];try{localStorage.setItem(key[k],JSON.stringify(L[k]))}catch{}draw();document.querySelector(`#${box||'x'} li[data-i="${i}"] .${k}`)?.focus({preventScroll:true})});
+ flip(k,i);draw();document.querySelector(`#${box||'x'} li[data-i="${i}"] .${k}`)?.focus({preventScroll:true})});
 $('q').oninput=find;addEventListener('hashchange',tab);
 find();draw();tab();
 // Lettore interno: YouTube si puo incorporare solo dove l'app ha un indirizzo proprio
@@ -260,13 +311,13 @@ if(/\.github\.io$|^localhost$/.test(location.hostname)){
   $('pf').replaceChildren(f);
   $('pt').textContent=v?v[2]:name;$('pn').textContent=v?(v[4]?v[4]+'. ':'')+v[3]:'Scorri tra i video con i tasti avanti e indietro del lettore.';
   $('po').href=v?url(v[1]):'https://www.youtube.com/playlist?list='+list;
-  nx=v?V[V.indexOf(v)+1]:null;$('ps').hidden=!v;$('pg').hidden=!nx;if(nx)$('pg').textContent='Prossimo: '+nx[2];lab();
+  const es=v&&ess(v[0]),k=v?es.indexOf(v):-1;nx=!v?null:k<0?V[V.indexOf(v)+1]:es[k+1]||v[0];$('ps').hidden=!v;$('pg').hidden=!nx;if(nx)$('pg').textContent=nx.length?'Prossimo: '+nx[2]:'Ora dipingi: '+P[nx-1][0].charAt(0).toLowerCase()+P[nx-1][0].slice(1);lab();
   if(!d.open){d.showModal();document.body.style.overflow='hidden';history.pushState({play:1},'')}
   d.scrollTop=0;$('pt').focus({preventScroll:true})};
  const shut=()=>{if(!d.open)return;$('pf').replaceChildren();d.close();document.body.style.overflow='';now=null};
- addEventListener('popstate',shut);d.addEventListener('cancel',e=>{e.preventDefault();history.back()});$('px').onclick=()=>history.back();
- $('pg').onclick=()=>show(nx);
- $('ps').onclick=()=>{const i=now[1];L.seen=has('seen',i)?L.seen.filter(x=>x!==i):[...L.seen,i];try{localStorage.setItem(key.seen,JSON.stringify(L.seen))}catch{}draw();lab()};
+ let after=0;history.scrollRestoration='manual';addEventListener('popstate',()=>{shut();if(after){const n=after;after=0;setTimeout(()=>paint(n),60)}});d.addEventListener('cancel',e=>{e.preventDefault();history.back()});$('px').onclick=()=>history.back();
+ $('pg').onclick=()=>{if(nx.length)show(nx);else{after=nx;history.back()}};
+ $('ps').onclick=()=>{const i=now[1];flip('seen',i);draw();lab()};
  addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)||e.source!==$('pf').firstChild?.contentWindow)return;let m;try{m=JSON.parse(e.data)}catch{return}
   if(m.event==='onError')$('pe').hidden=false});
  document.addEventListener('click',e=>{const a=e.target.closest('main a[href^="https://www.youtube.com/"]');if(!a||e.ctrlKey||e.metaKey)return;const u=new URL(a.href),v=V.find(x=>x[1]===u.searchParams.get('v')),l=u.searchParams.get('list');
