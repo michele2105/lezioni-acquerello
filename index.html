@@ -332,9 +332,9 @@ $('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(b.dataset.a==='no'){save('acquerello-no-installa',1);draw()}
  if(b.dataset.a==='add'){ask?.prompt();ask=null;draw()}});
 // Lettore. Fuori da un indirizzo proprio YouTube non si puo incorporare: mostra l'anteprima e il link
-const d=$('play');let now=null,nx=null,seq=[],hi=0,cap='',HO='';
+const d=$('play');let now=null,nx=null,seq=[],hi=0,cap='',HO='',len=0,auto='';
 const lab=()=>{if(!now)return;const a=has('fav',now[0]),b=has('seen',now[0]);$('ph').textContent=a?'♥ Preferita':'♡ Preferita';$('ph').setAttribute('aria-pressed',a);$('ps').textContent=b?'Vista ✓':'Segna vista';$('ps').setAttribute('aria-pressed',b)};
-const show=(v,list,name)=>{now=v;cap='';clearInterval(hi);$('pe').hidden=true;const en=v?!!v[5]:/Tabatabaei|Cartwright|Prior|Vidican/.test(name);$('en').hidden=!en;
+const show=(v,list,name)=>{now=v;cap='';len=0;auto='';clearInterval(hi);$('pe').hidden=true;const en=v?!!v[5]:/Tabatabaei|Cartwright|Prior|Vidican/.test(name);$('en').hidden=!en;
  if(v){last=v[0];save('acquerello-ultimo',last)}
  if(CAN){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v?v[1]:name;
   // Per i video in inglese usa il dominio normale: cosi YouTube puo leggere le lingue preferite dell'account
@@ -356,6 +356,8 @@ addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.t
  const o=m.info;if(!now||!o||typeof o!=='object')return;const i=now[0],t=Math.floor(o.currentTime||0);
  // Sottotitoli in italiano per i video in inglese: YouTube puo ignorare la richiesta
  if(now[5]&&o.playerState===1&&cap!==i){cap=i;const w=$('pf').firstChild.contentWindow,c=(f,a)=>w.postMessage(JSON.stringify({event:'command',func:f,args:a,id:1,channel:'widget'}),HO);c('loadModule',['captions']);setTimeout(()=>c('setOption',['captions','track',{languageCode:'en',translationLanguage:{languageCode:'it',languageName:'Italian'}}]),1200)}
+ // Al 90% vale come vista, una volta sola per apertura: i saluti finali si possono saltare
+ if(o.duration)len=o.duration;if(auto!==i&&t>.9*(len||now[4]*60+30)){auto=i;if(!has('seen',i)){flip('seen',i);lab()}}
  if(o.playerState===0){delete at[i];keep();if(!has('seen',i)){flip('seen',i);lab()}}
  else if(t>15&&t!==at[i]&&t<now[4]*60+40){at[i]=t;if(t%5===0)keep()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-v],a[data-l]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();
