@@ -55,9 +55,11 @@ header p{margin-top:8px}
 .prog{margin-top:24px}.prog p{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;color:var(--soft)}.prog b{font-size:19px;color:var(--ink)}.prog strong{font-size:26px;color:var(--act)}
 .prog div{height:14px;margin:6px 0 8px;border-radius:7px;overflow:hidden;background:var(--card)}.prog i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#f2b31b,#d9342b 45%,#2b7fd6)}
 .big{display:block;width:100%;min-height:54px;margin-top:14px;padding:9px 22px;border:0;border-radius:27px;background:var(--act);color:var(--on);font-weight:700;text-align:center}
+a.big{display:grid;place-items:center}
 .line{background:none;border:2px solid var(--act);color:var(--act)}
 .note{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--sun)}.note button{margin-top:10px}
 .tip{padding:16px 0;border-bottom:1px solid var(--line)}.tip b.t{font-size:20px}.tip p{margin-top:6px}
+.kit{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}.kit input{width:28px;height:28px;margin:0;accent-color:var(--act)}.kit b{display:block;font-size:19px;line-height:1.22}.kit .n{display:block;margin-top:4px;font-size:16px;line-height:1.35;color:var(--soft)}
 #q{width:100%;height:56px;margin-top:22px;padding:0 20px;border:2px solid var(--act);border-radius:28px;background:var(--bg)}
 footer{margin-top:44px;color:var(--soft);font-size:15px}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -81,6 +83,7 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;
 <dialog id="play" aria-labelledby="pt"><div id="pl"><button id="px">← Torna alle lezioni</button><div id="pf"></div>
 <div id="pb"><h2 id="pt" tabindex="-1"></h2><p id="pn"></p>
 <div id="pe" class="note" role="status" hidden>Questo video non si può vedere dentro l'app. Passa al prossimo oppure aprilo con il link qui sotto.</div>
+<div id="do" class="note" hidden><b>Ora prova tu</b><p id="dt"></p></div>
 <div class="two"><button class="big line" id="ph"></button><button class="big line" id="ps"></button></div>
 <button class="big" id="pg"></button>
 <div id="en" class="note" hidden><b>Video in inglese.</b> Se non parla italiano, tocca la rotellina nel video e cerca «Traccia audio». Se non c'è, scegli i sottotitoli tradotti in italiano.</div>
@@ -178,19 +181,11 @@ const V=[
 ['92hxJczYGGM','Sale fino o sale grosso?','Confronto tra i due effetti','Ilaria Elisa Torre',10],
 ['eYtIy4yxx6c','L\'effetto acqua con l\'alcol','Fondali sfumati','Disegnatu',9],
 ['J09PxX2FBE0','Frutti d\'autunno','Per principianti, lezione 2','Arianna Guadagni',36],
-['17BoyFJifPY','La carta economica conviene?','Consigli per principianti','Joe Cartwright',6,'en'],
-['KyK0BMx6QXU','Quattro modi di tenere il pennello','Su un paesaggio di mare','Joe Cartwright',30,'en'],
 ['iYe9DiXETII','Dodici tecniche essenziali','Panoramica per principianti','Joe Cartwright',17,'en'],
 ['XetlqrBnBLQ','Le macchie a cavolfiore','Perché si formano e come rimediare','Joe Cartwright',15,'en'],
 ['FO_l8uxlg-M','I quattro tipi di bordo','Netti, morbidi, spezzati e perduti','Joe Cartwright',45,'en'],
 ['oC3Xep8GBc0','Un paesaggio semplice da copiare','Passo passo, numero 1','Joe Cartwright',16,'en'],
 ['eZxy73y1168','Il pennello asciutto in un paesaggio di mare','Impararlo passo passo','Joe Cartwright',54,'en'],
-['Np0mXQv3C4U','Onde, spruzzi e scogli','Passo passo','Joe Cartwright',58,'en'],
-['Uwv6pzFrRI0','Un tramonto','Lezione dal vivo','Shelley Prior',85,'en'],
-['hWyAim2QQio','Colori puliti, senza fango','Lezione dal vivo','Shelley Prior',96,'en'],
-['1PF5rvR4p2U','Trucchi e consigli','Lezione dal vivo, divisa in capitoli','Shelley Prior',101,'en'],
-['4-XYOhqQCak','Un ruscello d\'inverno','Neve e riflessi, dal vivo','Shelley Prior',102,'en'],
-['prc-bHWO0eE','Alberi in autunno','Dal vivo, prima parte','Shelley Prior',98,'en'],
 ['-qN9eULqTjw','Un paesaggio di montagna','Facile, per principianti','Giulia Watercolour',5],
 ['cEoAhWnIOvs','Un sentiero in campagna','Con querce invernali','Monica Art Studio',11],
 ['OqeMPwWgxdk','Una zucca','Disegno e colore','Giulia Watercolour',10],
@@ -233,7 +228,7 @@ const S=[
 ["Cera","Riflessi sull'acqua, pioggia.","Traccia i segni con un pastello bianco e poi dipingi sopra.","Sbagliare il segno: la cera non si toglie."],
 ["Pennello asciutto","Erba, corteccia, legno, luccichio del mare.","Scarica il pennello sulla carta da cucina e passalo di lato, veloce, su carta ruvida.","Avere ancora troppa acqua: i vuoti si riempiono."],
 ["Penna e acquerello","Schizzi, case, quaderni di viaggio.","Disegna con una penna a inchiostro resistente all'acqua, aspetta e colora con leggerezza.","Usare una penna normale: l'inchiostro può sciogliersi."]]],
-["Negativo","Pittura in negativo","Dipingere lo sfondo per far apparire la forma.","#7a4fd0","vvN34K3n89c jlQXA2zA_dA","lxr0fUpJLfo",[
+["Negativo","Pittura in negativo","Dipingere lo sfondo per far apparire la forma.","#7a4fd0","vvN34K3n89c lxr0fUpJLfo","jlQXA2zA_dA",[
 ["Negativo","Foglie chiare su fondo scuro, erba, rami, fiori bianchi.","Stendi un colore chiaro e fallo asciugare. Disegna la forma e scurisci tutto quello che le sta intorno. Ripeti con uno strato più scuro.","Scurire troppo subito: non resta spazio per gli strati successivi."]]]
 ].map(s=>[...s.slice(0,4),s[4].split(' '),s[5].split(' '),s[6]]);
 // Soggetti: nome, lezioni dalla piu semplice
@@ -248,16 +243,47 @@ const X=[
 ["Biglietti d'auguri","36b5EOofJkQ yWE0sEXW_xA YWepvdRvcDM ZRbJ75X4KhQ GInQKBSbHlI _k_sME6_xPo jUJqYt0ijxg"],
 ["Animali","w14393VKgIU _k_sME6_xPo RbYVfpM9AuE jlQXA2zA_dA"],
 ["Volti e ritratti","21BcOvYJUuo UmPSr5N80DE UPhLjGuU9HQ TDiPwg-ly0I"],
-["Lezioni in inglese","iYe9DiXETII 17BoyFJifPY XetlqrBnBLQ oC3Xep8GBc0 KyK0BMx6QXU FO_l8uxlg-M eZxy73y1168 Np0mXQv3C4U Uwv6pzFrRI0 hWyAim2QQio 1PF5rvR4p2U 4-XYOhqQCak prc-bHWO0eE"]].map(x=>[x[0],x[1].split(' ')]);
-const T=[[F,'https://www.youtube.com/playlist?list=UUGfdHcCgzfsCqGk20IRF4ew'],[D,'https://www.youtube.com/playlist?list=PLQ9f6bsz871m9qvWZjy-DlhuD71xJ5lxZ'],[C,'https://www.youtube.com/playlist?list=UUT-a-eei6ZzK_XvEIf4nVHQ'],[A,'https://www.youtube.com/playlist?list=PLy0HGo5jjb9QcIn30ei2YCPr00fK9lNeg'],[H,'https://www.youtube.com/playlist?list=PLGBjd18j33iXR17HKdvN6P5jiuczvFCBQ'],[M,'https://www.youtube.com/playlist?list=UUt7MNfQKim_kIY3o90GCxvQ'],['Arianna Guadagni','https://www.youtube.com/@AriannaGuadagniFineArt'],['Giulia Watercolour','https://www.youtube.com/@Giuliawatercolour'],['Ilaria Elisa Torre',''],['Joe Cartwright','https://www.youtube.com/playlist?list=PLBs0IBcW14D0_llf08GolfFyC9XDERyvL'],['Shelley Prior','https://www.youtube.com/playlist?list=PLss5CjKoovbLFo0lNTMHiEPl0OLdinV-0']];
+["Lezioni in inglese","iYe9DiXETII XetlqrBnBLQ oC3Xep8GBc0 FO_l8uxlg-M eZxy73y1168"]].map(x=>[x[0],x[1].split(' ')]);
+const T=[[F,'https://www.youtube.com/playlist?list=UUGfdHcCgzfsCqGk20IRF4ew'],[D,'https://www.youtube.com/playlist?list=PLQ9f6bsz871m9qvWZjy-DlhuD71xJ5lxZ'],[C,'https://www.youtube.com/playlist?list=UUT-a-eei6ZzK_XvEIf4nVHQ'],[A,'https://www.youtube.com/playlist?list=PLy0HGo5jjb9QcIn30ei2YCPr00fK9lNeg'],[H,'https://www.youtube.com/playlist?list=PLGBjd18j33iXR17HKdvN6P5jiuczvFCBQ'],[M,'https://www.youtube.com/playlist?list=UUt7MNfQKim_kIY3o90GCxvQ'],['Arianna Guadagni','https://www.youtube.com/@AriannaGuadagniFineArt'],['Giulia Watercolour','https://www.youtube.com/@Giuliawatercolour'],['Ilaria Elisa Torre',''],['Joe Cartwright','https://www.youtube.com/playlist?list=PLBs0IBcW14D0_llf08GolfFyC9XDERyvL']];
 // Articoli da leggere, tradotti da Google
 const tr=p=>'https://www-cecilevidican-com.translate.goog/illustration-blog'+p+'?_x_tr_sl=en&_x_tr_tl=it&_x_tr_hl=it';
 // Una frase semplice per ogni tecnica, sulla pagina iniziale
 const EASY=['Carta, colori e come tenere il pennello','Colore uniforme, o che schiarisce a poco a poco','Lasciare che il colore si sciolga nell\'acqua','Strati trasparenti che danno profondità','Mescolare senza sporcare','Salvare la luce e rimediare agli errori','Sale, alcol, cera e pennello asciutto','Dipingere lo sfondo per far uscire la forma'];
+// Un piccolo esercizio per ogni lezione principale, mostrato sotto il video
+const DO={
+'vjkO3TSYk8c':'Metti sul tavolo quello che hai in casa e confrontalo con la lista «Cosa ti serve».',
+'aWOfSECcWok':'Prepara lo stesso colore tre volte, con poca, media e tanta acqua, e dipingi tre macchie vicine.',
+'H_Ysb_Hhsc8':'Riempi mezza pagina di linee: sottili con la sola punta, larghe premendo il pennello.',
+'hUbcjmGlhEo':'Riempi tre rettangoli con un colore uniforme, senza mai tornare indietro.',
+'7TU9ZMj3Za8':'Fai sfumare due colori uno nell\'altro. Poi prendi un colore solo e portalo fino al bianco.',
+'5AVBHrE_WGw':'Scegli uno dei tre paesaggi e dipingilo grande come una cartolina.',
+'-AWTjrTSRaI':'Bagna solo la metà alta di un foglio, poi usa lo stesso colore sopra e sotto.',
+'mu4e8Fhxt_Y':'Dipingi un petalo bagnato su bagnato e schiariscilo da un lato con il pennello pulito.',
+'5i1V39tg4mI':'Bagna un rettangolo e traccia una linea ogni minuto: guarda come cambia mentre la carta asciuga.',
+'CqpJPbxgSMc':'Dipingi il tuo cielo: bagna il foglio, stendi il colore e ricava le nuvole con un pennello pulito.',
+'5lp30iRgQa8':'Con lo stesso colore, dipingi una velatura uniforme e accanto una sfumatura.',
+'uQ0ZY6--Efk':'Rifai i tre esercizi del video con un solo colore.',
+'qGIwBrnmbNo':'Dipingi la tua pera. Aspetta che ogni strato sia asciutto prima di passare al successivo.',
+'N0_rfzjohR8':'Mescola lo stesso verde con acqua pulita e con acqua sporca, poi confrontali.',
+'-7JzG388eHc':'Mescola ogni rosso che hai con ogni blu e scrivi accanto quali hai usato.',
+'6fvO0hKLpDA':'Dipingi un paesaggio con un solo colore: chiaro lontano, scuro vicino.',
+'q_O-oH5rSrU':'Scegli due dei dieci effetti e provali con oggetti che hai in casa. Serve il liquido per mascheratura.',
+'B2z8AzU9bak':'Dipingi tre quadratini e togli un po\' di colore quando il primo è bagnato, il secondo umido e il terzo asciutto.',
+'42Sl8h0VFGk':'Dipingi i fichi d\'India seguendo il video. Togli la mascheratura solo quando è tutto asciutto.',
+'Kb_oozJmYrg':'Prova sale, alcol e cera in tre riquadri dello stesso colore. L\'alcol tienilo lontano dalle fiamme.',
+'92hxJczYGGM':'Metti il sale fino su un riquadro e il sale grosso su un altro. Confrontali da asciutti.',
+'sRbai_EjdOA':'Dipingi una piccola Via Lattea, grande come una cartolina.',
+'vvN34K3n89c':'Disegna tre foglie e scurisci solo lo spazio attorno, in due strati.',
+'lxr0fUpJLfo':'Dipingi le tue foglie in negativo, aggiungendo uno strato più scuro alla volta.'};
+// Lista dei materiali: gruppo, [nome, spiegazione]
+const KIT=[
+['Da comprare',[['Carta da acquerello da 300 g','Di cotone al 100%, a grana fine. Costa di più, ma è la spesa che conta: su quella di cellulosa il colore asciuga in fretta e lascia macchie.'],['Un pennello tondo grande, numero 12','Setole lunghe e piene, con la punta affilata. Fa quasi tutto.'],['Un pennello tondo piccolo, numero 4 o 6','Per i dettagli.'],['Un pennello piatto e largo','Per bagnare il foglio e per gli sfondi.'],['Una scatola base di acquerelli','Basta una linea da studio, per esempio Cotman di Winsor & Newton.'],['Nastro di carta','Per fissare il foglio: bagnandosi si incurva.']]],
+['Forse li hai già',[['Due barattoli d\'acqua','Uno per sciacquare il pennello, uno da tenere pulito.'],['Carta da cucina','Per asciugare il pennello e togliere colore.'],['Una tavoletta rigida','Dove attaccare il foglio. Va bene anche il retro di un album.'],['Un piattino bianco','Per mescolare i colori.'],['Matita e gomma morbida','Per un disegno leggero.']]],
+['Solo più avanti',[['Liquido per mascheratura','Dalla tappa 6, per tenere bianchi i dettagli.'],['Sale, alcol e un pastello a cera bianco','Dalla tappa 7, per gli effetti.']]]];
 const B=[['/watercolor-tips','Risposte ai dubbi dei principianti','Materiali, carta, colori e tecniche'],['/step-by-step-watercolor-painting','Gufi e farfalle passo passo','Articolo con immagini'],['','Tutto il blog','Acquerello, cibo e botanica']];
 const $=i=>document.getElementById(i),url=i=>'https://www.youtube.com/watch?v='+i;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const key={seen:'acquerello-visti',fav:'acquerello-preferiti',skip:'acquerello-sapute'},L={};for(const k in key){const v=load(key[k],[]);L[k]=Array.isArray(v)?v:[]}
+const key={seen:'acquerello-visti',fav:'acquerello-preferiti',skip:'acquerello-sapute',kit:'acquerello-materiali'},L={};for(const k in key){const v=load(key[k],[]);L[k]=Array.isArray(v)?v:[]}
 let at=load('acquerello-punto',{})||{},last=load('acquerello-ultimo','');
 const has=(k,i)=>L[k].includes(i),get=i=>V.find(v=>v[0]===i),flip=(k,i)=>{L[k]=has(k,i)?L[k].filter(x=>x!==i):[...L[k],i];save(key[k],L[k])};
 const seen=a=>a.filter(i=>has('seen',i)).length,clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),mins=m=>m<60?m+' min':Math.floor(m/60)+' h '+(m%60?m%60+' min':''),num=n=>n===1?'1 lezione':n+' lezioni';
@@ -284,13 +310,14 @@ const prog=()=>{const p=Math.round(S.reduce((t,s)=>t+share(s),0)/S.length*100),k
  return `<div class="prog"><p><b>Il tuo percorso</b><strong>${p}%</strong></p><div role="progressbar" aria-label="Il tuo percorso" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div><p>${n===1?'1 lezione vista':n+' lezioni viste'} su ${O.length} · ${k===1?'1 tecnica':k+' tecniche'} su ${S.length}</p></div>`};
 // Ogni pagina restituisce [titolo, sottotitolo, contenuto, colore]
 const PAGES={
- tecniche:()=>{const [i,l]=nextUp(),v=get(i);return['Lezioni di acquerello','',`<a id="next" data-v="${i}" href="${url(i)}">${thumb(v)}<span>${l}<b>${v[1]}</b></span></a>${prog()}<h3>Il percorso, una tappa alla volta</h3><div class="grid">${S.map((s,n)=>tile(n)).join('')}</div>${inst()}`]},
+ tecniche:()=>{const [i,l]=nextUp(),v=get(i);return['Lezioni di acquerello','',`<a id="next" data-v="${i}" href="${url(i)}">${thumb(v)}<span>${l}<b>${v[1]}</b></span></a>${prog()}<a class="big line" href="#t-serve">Cosa ti serve per cominciare</a><h3>Il percorso, una tappa alla volta</h3><div class="grid">${S.map((s,n)=>tile(n)).join('')}</div>${inst()}`]},
  soggetti:()=>['Che cosa vuoi dipingere?','',`<div class="grid">${X.map((x,n)=>pic('#s-'+(n+1),x[1][0],x[0],num(x[1].length))).join('')}</div>`],
  insegnanti:()=>['Con chi vuoi imparare?','',`<div class="grid">${T.map((t,n)=>{const a=by(t[0]);return pic('#i-'+(n+1),a[Math.min(1,a.length-1)],t[0],num(a.length)+(get(a[0])[5]?', in inglese':''))}).join('')}${pic('#i-blog','FO_l8uxlg-M','Cécile Vidican','Articoli tradotti').replace(/<img.*?>/,'')}${pic('#i-altri',rest[3],'Altri insegnanti',num(rest.length))}</div>`],
  preferiti:()=>{const f=O.filter(v=>has('fav',v[0])).map(v=>v[0]),m=O.filter(v=>at[v[0]]&&!has('seen',v[0])).map(v=>v[0]);return['Le tue lezioni','',(m.length?'<h3>Da finire</h3>'+rows(m):'')+'<h3>Preferite</h3>'+(f.length?rows(f):'<p style="margin-top:8px;color:var(--soft)">Quando una lezione ti piace, tocca «Preferita» sotto il video: la ritrovi qui.</p>')]},
  cerca:()=>['Cerca una lezione','',`<input id="q" type="search" placeholder="Per esempio: tramonto" aria-label="Cerca una lezione"><div id="r">${results()}</div>`]};
-const page=h=>{let m;if(m=h.match(/^t-(\d)$/)){const n=+m[1]-1,s=S[n];if(s)return[s[1],s[2],`<h3 style="margin-top:22px">Impara la tecnica</h3>${rows(s[4].slice(0,-1))}<h3>Mettila in pratica</h3>${rows(s[4].slice(-1))}<h3>Se ti va, continua con</h3>${rows(s[5])}<h3>Spiegate in due righe</h3>${s[6].map(c=>`<div class="tip"><b class="t">${c[0]}</b><p><b>Quando:</b> ${c[1]}</p><p><b>Come:</b> ${c[2]}</p><p><b>Errore comune:</b> ${c[3]}</p></div>`).join('')}<button class="big line" data-a="skip" data-n="${n}" style="margin-top:26px">${known(s)?'La sai già ✓ Tocca per annullare':'Questa tecnica la so già'}</button>${S[n+1]?`<a class="big" href="#t-${n+2}">Prossima: ${S[n+1][1].toLowerCase()}</a>`:''}`,s[3]]}
+const page=h=>{let m;if(m=h.match(/^t-(\d)$/)){const n=+m[1]-1,s=S[n];if(s)return[s[1],s[2],`${n?'':'<a class="big line" href="#t-serve">Cosa ti serve per cominciare</a>'}<h3 style="margin-top:22px">Impara la tecnica</h3>${rows(s[4].slice(0,-1))}<h3>Mettila in pratica</h3>${rows(s[4].slice(-1))}<h3>Se ti va, continua con</h3>${rows(s[5])}<h3>Spiegate in due righe</h3>${s[6].map(c=>`<div class="tip"><b class="t">${c[0]}</b><p><b>Quando:</b> ${c[1]}</p><p><b>Come:</b> ${c[2]}</p><p><b>Errore comune:</b> ${c[3]}</p></div>`).join('')}<button class="big line" data-a="skip" data-n="${n}" style="margin-top:26px">${known(s)?'La sai già ✓ Tocca per annullare':'Questa tecnica la so già'}</button>${S[n+1]?`<a class="big" href="#t-${n+2}">Prossima: ${S[n+1][1].toLowerCase()}</a>`:''}`,s[3]]}
  if((m=h.match(/^s-(\d+)$/))&&X[m[1]-1]){const x=X[m[1]-1];return[x[0],'Dalle più semplici alle più impegnative.',rows(x[1])]}
+ if(h==='t-serve')return['Cosa ti serve','Per cominciare basta poco. Tocca quello che hai già.',KIT.map(g=>`<h3>${g[0]}</h3>${g[1].map(k=>`<label class="kit"><input type="checkbox" data-k="${k[0]}"${has('kit',k[0])?' checked':''}><span><b>${k[0]}</b><span class="n">${k[1]}</span></span></label>`).join('')}`).join('')+'<a class="big" href="#t-1">Vai alla prima tappa</a>',S[0][3]];
  if(h==='i-altri')return['Altri insegnanti','',rows(rest)];
  if(h==='i-blog')return['Cécile Vidican','Illustratrice di cibo e piante. Gli articoli si aprono tradotti in italiano.',B.map(b=>`<a class="tip" style="display:block" href="${tr(b[0])}" target="_blank" rel="noopener"><b class="t">${b[1]}</b><p>${b[2]}</p></a>`).join('')+`<a class="big" data-l="UUHz8gn8ddHDVVEy9R6hDQ6g" data-t="Cécile Vidican" href="https://www.youtube.com/playlist?list=UUHz8gn8ddHDVVEy9R6hDQ6g">Guarda i suoi video</a>`];
  if((m=h.match(/^i-(\d+)$/))&&T[m[1]-1]){const t=T[m[1]-1],l=(t[1].match(/list=([\w-]+)/)||[])[1];return[t[0],'',rows(by(t[0]))+(t[1]?`<a class="big" ${l?`data-l="${l}"`:'target="_blank" rel="noopener"'} data-t="${t[0]}" href="${t[1]}">Guarda altri suoi video</a>`:'')]}
@@ -308,6 +335,7 @@ const go=back=>{const h=draw(),y=back?pos[h]||0:0;if(h!==here){const first=!here
 let back=false,click=false;addEventListener('popstate',()=>{back=true;setTimeout(()=>back=false,50)});
 addEventListener('hashchange',()=>{const b=back&&!click;click=false;go(b)});document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){click=true;setTimeout(()=>click=false,300)}},true);
 $('back').onclick=()=>{const up={t:'#tecniche',s:'#soggetti',i:'#insegnanti',c:'#tecniche'}[here[0]];click=false;if(history.state?.in||pos[up.slice(1)]!==undefined)history.back();else location.hash=up};
+$('page').addEventListener('change',e=>{const k=e.target.dataset.k;if(k)flip('kit',k)});
 $('page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.w){word=b.dataset.w;draw()}
  if(b.dataset.a==='skip'){flip('skip',S[b.dataset.n][0]);draw()}
@@ -326,6 +354,7 @@ const show=(v,list,name)=>{now=v;cap='';len=0;auto='';clearInterval(hi);$('pe').
  else $('pf').innerHTML=v?th(v[0]):'';
  $('pt').textContent=v?v[1]:name;$('pn').textContent=v?(v[3]?v[3]+'. ':'')+v[2]+'. '+mins(v[4]):'Passa da un video all\'altro con i tasti del lettore.';
  $('po').href=v?url(v[0]):'https://www.youtube.com/playlist?list='+list;$('po').textContent=CAN?'Il video non parte? Aprilo su YouTube':'Guarda su YouTube';
+ const ex=v&&DO[v[0]];$('do').hidden=!ex;$('dt').textContent=ex||'';
  nx=v?get(seq[seq.indexOf(v[0])+1]):null;document.querySelector('.two').hidden=!v;$('pg').hidden=!nx;if(nx)$('pg').textContent='Prossima: '+nx[1];lab();
  if(!d.open){d.showModal();document.body.style.overflow='hidden';history.pushState({in:1},'')}
  d.scrollTop=0;$('pt').focus({preventScroll:true})};
