@@ -15,7 +15,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 .av{--act:light-dark(#7b1e4b,#f5b0cf)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;padding-bottom:104px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:13 5 5;padding-bottom:104px}
 h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}h3{font-size:22px;line-height:1.2;margin:32px 0 0}p{margin:0}
 a,button,input{font:inherit;color:inherit;touch-action:manipulation}a{text-decoration:none}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}:focus:not(:focus-visible),[tabindex="-1"]:focus{outline:0}
@@ -33,7 +33,7 @@ header p{margin-top:8px}
 <header><div class="in"><button id="back" hidden>← Indietro</button><h1 id="h" tabindex="-1">Lezioni di acquerello</h1><p id="hp"></p>
 </div></header>
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(150px,7.5em)),1fr));gap:12px;margin-top:16px}
 .tile{display:flex;flex-direction:column;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--c) 17%,var(--bg))}
 .tile i{display:block;position:relative;height:46px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--c) 58%,var(--bg))}
 .tile i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--f);background:var(--c)}
@@ -65,7 +65,7 @@ details{margin-top:30px}summary{min-height:48px;padding:10px 0;font-weight:700;f
 footer{margin-top:44px;color:var(--soft);font-size:15px}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;margin:auto}
-nav a{display:grid;justify-items:center;gap:3px;padding:10px 0;font-size:15px;white-space:nowrap;color:var(--soft)}
+nav a{display:grid;justify-items:center;gap:3px;padding:10px 0;font-size:15px;text-align:center;color:var(--soft)}
 nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current]{color:var(--act);font-weight:700}
 </style>
@@ -367,7 +367,7 @@ const prog=a=>{const l=CO(a),t=l.length,d=made(l.map(c=>c[0])),p=Math.round(d/t*
 // Ogni pagina restituisce [titolo, sottotitolo, contenuto, colore]
 const card=a=>{const n=step(a),v=n[3];return `<a id="next" href="${n[0]}"${v?'':' class="solo"'}>${v?thumb(get(v)):''}<span>${v?'Lezione '+no(v)+' · ':''}${n[1]}<b>${n[2]}</b></span></a>`},tiles=a=>S.map((s,n)=>n>9===a?tile(n):'').join('');
 const PAGES={
- tecniche:()=>['Corso base','Dieci tappe, una alla volta: guardi, dipingi, controlli.',(step(false)?card(false):'<div class="note"><b>Hai finito il corso base!</b><p>Adesso sai dipingere da sola. Quando vuoi, comincia il secondo.</p><a class="big" href="#avanzato">Vai al corso avanzato</a></div>')+prog(false)+`<a class="big line" href="#t-serve">Cosa ti serve per cominciare</a><h3>Le dieci tappe</h3><div class="grid">${tiles(false)}</div>${L.fav.length?'<a class="big line" style="margin-top:26px" href="#preferiti">Le tue preferite</a>':''}${inst()}`],
+ tecniche:()=>['Corso base','Dieci tappe, una alla volta: guardi, dipingi, controlli.',(step(false)?card(false):'<div class="note"><b>Hai finito il corso base!</b><p>Adesso sai dipingere da sola. Quando vuoi, comincia il secondo.</p><a class="big" href="#avanzato">Vai al corso avanzato</a></div>')+prog(false)+`<a class="big line" href="#t-serve">Cosa ti serve per cominciare</a><h3>Le dieci tappe</h3><div class="grid">${tiles(false)}</div>${O.some(v=>has('fav',v[0]))?'<a class="big line" style="margin-top:26px" href="#preferiti">Le tue preferite</a>':''}${inst()}`],
  avanzato:()=>{const l=CO(false),k=l.length-made(l.map(c=>c[0])),go=!k||made(CO(true).map(c=>c[0]));return['Corso avanzato','Sette tappe, per dopo il corso base.',(!go?`<div class="note"><b>Prima il corso base</b><p>Qui si parte da quello che impari nelle dieci tappe del base. ${k===1?'Ti manca una lezione.':'Ti mancano '+k+' lezioni.'}</p><a class="big" href="#tecniche">Vai al corso base</a></div>`:step(true)?card(true):'<div class="note"><b>Hai finito anche il corso avanzato!</b><p>Da qui in poi il corso migliore sono i quadri che vuoi fare tu.</p></div>')+(go?prog(true)+'<a class="big line" href="#t-serve">Cosa ti serve in più</a>':'')+`<h3>Le sette tappe</h3><div class="grid">${tiles(true)}</div>`,'!'+PL]},
  aiuto:()=>['Qualcosa è venuto male?','Succede a tutti. Scegli quello che vedi sul foglio.',`<div class="list">${AI.map((a,n)=>`<a class="go" href="#a-${n+1}"><b>${a[0]}</b></a>`).join('')}</div>`],
  preferiti:()=>{const f=O.filter(v=>has('fav',v[0])).map(v=>v[0]),m=O.filter(v=>at[v[0]]&&!has('seen',v[0])).map(v=>v[0]);return['Le tue lezioni','',(m.length?'<h3>Da finire</h3>'+rows(m):'')+'<h3>Preferite</h3>'+(f.length?rows(f):'<p style="margin-top:8px;color:var(--soft)">Quando una lezione ti piace, tocca «Preferita» sotto il video: la ritrovi qui.</p>')]}};
