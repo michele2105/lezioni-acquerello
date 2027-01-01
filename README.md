@@ -1,9 +1,9 @@
 # Lezioni di acquerello
 
-Corso di acquerello in otto tappe e ventiquattro lezioni. Ogni lezione ha una spiegazione, un video scelto tra quelli gratuiti su YouTube, un esercizio passo per passo, un controllo e i rimedi agli errori più comuni. Altre settantasette lezioni servono per approfondire. 
+Corso di acquerello in dieci tappe e ventinove lezioni. Ogni lezione ha una spiegazione, un video scelto tra quelli gratuiti su YouTube, un esercizio passo per passo, un controllo e i rimedi agli errori più comuni. Altre quarantasette servono per approfondire o per dipingere un soggetto, tutte in italiano. 
 I video si guardano dentro l'app con il lettore incorporato di YouTube; se un autore non lo permette, c'è il link.
 
-- `index.html`: tutta l'app. L'elenco dei video è nell'array `V`: `[id YouTube, titolo, nota, autore]`; le tecniche sono in `S`, i soggetti in `X`.
+- `index.html`: tutta l'app. L'elenco dei video è nell'array `V`: `[id YouTube, titolo, nota, autore, minuti]`; le tecniche sono in `S`, i soggetti in `X`.
 - `manifest.webmanifest`, `sw.js`, `icon-*.png`: installazione sul telefono con icona propria.
 
 L'installazione con l'icona richiede un indirizzo web pubblico (per esempio GitHub Pages).
