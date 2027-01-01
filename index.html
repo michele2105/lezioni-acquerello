@@ -39,6 +39,8 @@ header p{margin-top:8px}
 .tile i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--f);background:var(--c)}
 .tile b{margin-top:12px;font-size:19px;line-height:1.18}.tile span{margin-top:5px;font-size:16px;line-height:1.3;color:var(--soft)}
 .tile em{margin-top:auto;padding-top:9px;font-style:normal;font-size:15px;font-weight:700}
+.pic{display:block;border-radius:18px;overflow:hidden;background:var(--card)}
+.pic .th{border-radius:0}.pic b{display:block;padding:11px 14px 0;font-size:19px;line-height:1.2}.pic span.n{display:block;padding:3px 14px 13px;font-size:16px;color:var(--soft)}
 .th{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#7fa6e6,#7a4fd0)}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .th u{position:absolute;right:6px;bottom:6px;padding:1px 7px;border-radius:7px;background:#000c;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
@@ -64,7 +66,7 @@ ul,ol{margin:10px 0 0;padding-left:24px}li{margin-top:8px;padding-left:4px}ol li
 details{margin-top:30px}summary{min-height:48px;padding:10px 0;font-weight:700;font-size:20px;cursor:pointer}
 footer{margin-top:44px;color:var(--soft);font-size:15px}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;margin:auto}
+nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px;margin:auto}
 nav a{display:grid;justify-items:center;gap:3px;padding:10px 0;font-size:15px;text-align:center;color:var(--soft)}
 nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current]{color:var(--act);font-weight:700}
@@ -91,12 +93,14 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;
 <a href="#tecniche"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9c-2 2-6 1-7 1 0-1-1-5 1-7zM12 6l6 6"/></svg>Base</a>
 <a href="#avanzato"><svg viewBox="0 0 24 24"><path d="M3 19l6-11 4 7 2-3 6 7zM9 8V4l4 1.500-4 1.500"/></svg>Avanzato</a>
 <a href="#aiuto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 17v.01"/></svg>Aiuto</a>
+<a href="#altro"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Soggetti</a>
 </div></nav>
 <script>
 {
 const F='Fantasvale',D='Davide Siddi',C='Cinzia Corbetta',A='Arte per Te',H='Shamila Art',M='Momarte',G='Giulia Watercolour',J='Ettore Maiotti';
 // [id YouTube, titolo, nota, autore, minuti]
 const V=[
+['RbYVfpM9AuE','Le piume in due modi','Corso, lezione 35',F,14],
 ['vjkO3TSYk8c','I materiali necessari','Micro corso, lezione 1',M,2],
 ['H_Ysb_Hhsc8','Cinque modi di usare il pennello','Con esercizi da rifare',C,8],
 ['LJ22Fb33ZyE','Carta di cellulosa o di cotone?','La stessa pera dipinta su due carte',C,14],
@@ -243,6 +247,18 @@ const S=[
 ["Le proporzioni","Prima di qualsiasi ritratto.","Dall'attaccatura dei capelli alle sopracciglia, dalle sopracciglia al naso, dal naso al mento: tre parti quasi uguali. Tra i due occhi ci sta un altro occhio.","Cominciare dagli occhi senza aver segnato il resto."],
 ["La pelle","Volti e mani.","Parti da un rosa molto diluito. Scaldalo con un po' di giallo, raffreddalo nelle ombre con un po' di blu o di verde.","Cercare un solo color pelle: cambia con la luce."]]]
 ].map(s=>[...s.slice(0,4),s[4].split(' '),s[5].split(' ').filter(Boolean),s[6]]);
+// Soggetti: nome, lezioni dalla piu semplice. Comprende quelle dei due corsi
+const X=[
+["Fiori","-xvOK_Ag1xo AR5Wp0r6Wv8 2FjxUe_Fayg r006snihK0M oW8JlcSLego"],
+["Foglie e piante","9WFanGjvTS8 vvN34K3n89c lxr0fUpJLfo DrsrvOV7jdI"],
+["Frutta","z4oStb2Y7q4 dNwiiZgZsWg CapDXgJfpSM 42Sl8h0VFGk iP64p30jjGs qGIwBrnmbNo 1sS2O-6fKxE dYp_Fxkb68c"],
+["Cieli","CqpJPbxgSMc kp4WJWdBfcM QFE6OHnw-ac sRbai_EjdOA"],
+["Alberi e paesaggi","-qN9eULqTjw 5AVBHrE_WGw 128wYcnTg0M 6fvO0hKLpDA M_vwf_Jlo74 DedKfPMoDBQ cEoAhWnIOvs 7ZAY7tp8R2A"],
+["Mare e riflessi","NYVVue5rKJc AlZzLAX5ea4 BvSdnpHjUG4 ADCmhpLFKc8 amuLvN0rVjc"],
+["Animali","w14393VKgIU _k_sME6_xPo RbYVfpM9AuE jlQXA2zA_dA"],
+["Case e città","WkdVbQxgEXI P_eyPzNrRpE PYIKdkSTc6E 1sW2VmNzkxQ"],
+["Oggetti di casa","-4sGQ1VFffg q2lUDzB_Xwc iQEvJTip_Mc"],
+["Volti e figure","ieB-aWGrHus UPhLjGuU9HQ 21BcOvYJUuo UmPSr5N80DE TDiPwg-ly0I wsMlajWwuiQ rrApdpWwXpQ"]].map(x=>[x[0],x[1].split(' ')]);
 // Una frase semplice per ogni tecnica, sulla pagina iniziale
 const EASY=['Carta, colori e come tenere il pennello','Colore uniforme, o che schiarisce a poco a poco','Bordi sciolti, bordi netti e pennello asciutto','Strati trasparenti che danno profondità','Mescolare senza sporcare','Dare volume alle cose','Salvare la luce e rimediare agli errori','Sale, alcol, cera e stelle','Dipingere lo sfondo per far uscire la forma','Scegliere, disegnare e dipingere da sola','Case, strade e distanze credibili','Dove mettere il soggetto, con pochi colori','Alberi, sentieri e neve','Riflessi, onde e barche','Papaveri, corolle e una rosa','Bicchieri, metallo e oggetti dal vero','Proporzioni, ombre e pelle'];
 // Il corso: per ogni tappa, perche viene adesso e che cosa si sapra fare alla fine
@@ -345,11 +361,12 @@ const key={seen:'acquerello-visti',fav:'acquerello-preferiti',skip:'acquerello-s
 let at=load('acquerello-punto',{})||{};
 const has=(k,i)=>L[k].includes(i),get=i=>V.find(v=>v[0]===i),flip=(k,i)=>{L[k]=has(k,i)?L[k].filter(x=>x!==i):[...L[k],i];save(key[k],L[k])};
 const seen=a=>a.filter(i=>has('seen',i)).length,clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),mins=m=>m<60?m+' min':Math.floor(m/60)+' h '+(m%60?m%60+' min':''),num=n=>n===1?'1 lezione':n+' lezioni';
-const O=[...new Set(S.flatMap(s=>[...s[4],...s[5]]))].map(get);
+const O=[...new Set([...S.flatMap(s=>[...s[4],...s[5]]),...X.flatMap(x=>x[1])])].map(get);
 // Anteprima: se l'immagine non si carica resta lo sfondo colorato
 const th=(i,x='')=>`<span class="th"><img src="https://i.ytimg.com/vi/${i}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${x}</span>`;
 const thumb=v=>th(v[0],`<u>${mins(v[4])}</u>${has('seen',v[0])?'<s>Vista ✓</s>':at[v[0]]?`<q style="--w:${Math.min(96,at[v[0]]/v[4]/.6)}%"></q>`:''}`);
-const row=i=>{const v=get(i);return `<a class="row" data-v="${i}" href="${url(i)}">${thumb(v)}<span><b>${v[1]}</b><span class="n">${v[3]||v[2]}${at[i]&&!has('seen',i)?`<br><strong>Riprendi da ${clock(at[i])}</strong>`:''}</span></span></a>`},rows=a=>`<div class="list">${a.map(row).join('')}</div>`;
+const row=(i,t)=>{const v=get(i);return `<a class="row" data-v="${i}" href="${url(i)}">${thumb(v)}<span><b>${v[1]}</b><span class="n">${v[3]}${t&&lh(i)?'<br>Lezione '+no(i):''}${at[i]&&!has('seen',i)?`<br><strong>Riprendi da ${clock(at[i])}</strong>`:''}</span></span></a>`},rows=(a,t)=>`<div class="list">${a.map(i=>row(i,t)).join('')}</div>`;
+const pic=(h,i,t,n)=>`<a class="pic" href="${h}">${th(i)}<b>${t}</b><span class="n">${n}</span></a>`;
 const made=a=>a.filter(i=>has('done',i)).length,share=s=>made(s[4])/s[4].length;
 const CL=S.flatMap((s,n)=>s[4].map((i,k)=>[i,n,k])),lh=i=>{const c=CL.find(c=>c[0]===i);return c?`#l-${c[1]+1}-${c[2]+1}`:''},NN=n=>n<10?n+1:'A'+(n-9),no=i=>{const c=CL.find(c=>c[0]===i);return `${NN(c[1])}.${c[2]+1}`};
 // Due corsi: le prime dieci tappe sono il base, le altre l'avanzato (numerate A1, A2...)
@@ -370,6 +387,7 @@ const PAGES={
  tecniche:()=>['Corso base','Dieci tappe, una alla volta: guardi, dipingi, controlli.',(step(false)?card(false):'<div class="note"><b>Hai finito il corso base!</b><p>Adesso sai dipingere da sola. Quando vuoi, comincia il secondo.</p><a class="big" href="#avanzato">Vai al corso avanzato</a></div>')+prog(false)+`<a class="big line" href="#t-serve">Cosa ti serve per cominciare</a><h3>Le dieci tappe</h3><div class="grid">${tiles(false)}</div>${O.some(v=>has('fav',v[0]))?'<a class="big line" style="margin-top:26px" href="#preferiti">Le tue preferite</a>':''}${inst()}`],
  avanzato:()=>{const l=CO(false),k=l.length-made(l.map(c=>c[0])),go=!k||made(CO(true).map(c=>c[0]));return['Corso avanzato','Sette tappe, per dopo il corso base.',(!go?`<div class="note"><b>Prima il corso base</b><p>Qui si parte da quello che impari nelle dieci tappe del base. ${k===1?'Ti manca una lezione.':'Ti mancano '+k+' lezioni.'}</p><a class="big" href="#tecniche">Vai al corso base</a></div>`:step(true)?card(true):'<div class="note"><b>Hai finito anche il corso avanzato!</b><p>Da qui in poi il corso migliore sono i quadri che vuoi fare tu.</p></div>')+(go?prog(true)+'<a class="big line" href="#t-serve">Cosa ti serve in più</a>':'')+`<h3>Le sette tappe</h3><div class="grid">${tiles(true)}</div>`,'!'+PL]},
  aiuto:()=>['Qualcosa è venuto male?','Succede a tutti. Scegli quello che vedi sul foglio.',`<div class="list">${AI.map((a,n)=>`<a class="go" href="#a-${n+1}"><b>${a[0]}</b></a>`).join('')}</div>`],
+ altro:()=>['Soggetti','Che cosa ti va di dipingere? Scegli tu.',`<div class="grid">${X.map((x,n)=>pic('#s-'+(n+1),x[1][0],x[0],num(x[1].length))).join('')}</div>`],
  preferiti:()=>{const f=O.filter(v=>has('fav',v[0])).map(v=>v[0]),m=O.filter(v=>at[v[0]]&&!has('seen',v[0])).map(v=>v[0]);return['Le tue lezioni','',(m.length?'<h3>Da finire</h3>'+rows(m):'')+'<h3>Preferite</h3>'+(f.length?rows(f):'<p style="margin-top:8px;color:var(--soft)">Quando una lezione ti piace, tocca «Preferita» sotto il video: la ritrovi qui.</p>')]}};
 const tips=s=>s[6].map(c=>`<div class="tip"><b class="t">${c[0]}</b><p><b>Quando:</b> ${c[1]}</p><p><b>Come:</b> ${c[2]}</p><p><b>Errore comune:</b> ${c[3]}</p></div>`).join('');
 const page=h=>{let m;if(m=h.match(/^t-(\d+)$/)){const n=+m[1]-1,s=S[n];if(s)return[`${NN(n)}. ${s[1]}`,`${n>9?'Corso avanzato':'Corso base'}. ${s[2]}`,`<p style="margin-top:22px">${GO[n][0]}</p><div class="note"><b>Alla fine saprai</b><ul>${GO[n][1].map(x=>`<li>${x}</li>`).join('')}</ul></div>${n?'':'<a class="big line" href="#t-serve">Cosa ti serve per cominciare</a>'}<h3>Le lezioni</h3><div class="list">${s[4].map((i,k)=>{const v=get(i),d=has('done',i);return `<a class="row" href="#l-${n+1}-${k+1}">${thumb(v)}<span><b>${no(i)} ${v[1]}</b><span class="n">${k===s[4].length-1?'Prova della tappa: ':'Esercizio: '}${LE[i].t.toLowerCase()}</span>${d?'<strong>Fatta ✓</strong>':''}</span></a>`}).join('')}</div><h3>Da ricordare</h3>${tips(s)}${s[5].length?`<details><summary>Ancora pratica (${num(s[5].length)})</summary><p class="soft">Non servono per andare avanti. Aprile se vuoi esercitarti ancora prima della prossima tappa.</p>${rows(s[5])}</details>`:''}${S[n+1]&&n!==9?`<a class="big" style="margin-top:26px" href="#t-${n+2}">Tappa ${NN(n+1)}: ${S[n+1][1].toLowerCase()}</a>`:''}`,s[3]]}
@@ -378,9 +396,10 @@ const page=h=>{let m;if(m=h.match(/^t-(\d+)$/)){const n=+m[1]-1,s=S[n];if(s)retu
  if(h==='p-dopo'){return['La pera, un corso dopo','La prova finale.',`<p class="txt">Rifai la pera dell'inizio, senza guardare i video. Non guardare nemmeno la prima pera finché non hai finito.</p><ol><li>Decidi da dove viene la luce e quali zone restano bianche.</li><li>Parti da una stesura chiara, poi lavora a velature.</li><li>Scegli dove vuoi bordi morbidi e dove netti.</li><li>Scurisci lo sfondo vicino al lato illuminato, così la pera risalta.</li></ol><h3>Quando hai finito</h3>${mark('dopo')}${has('done','dopo')?`<div class="note"><b>Confronta le due pere</b><p>Prendi la prima dalla cartellina e mettile vicine.</p><ul><li>I bianchi sono rimasti?</li><li>Le sfumature hanno ancora un confine visibile?</li><li>Gli scuri sono più decisi?</li></ul><a class="big" href="#tecniche">Ho finito il corso base</a></div>`:''}`,S[9][3]]}
  if(h==='p-serie')return['La tua serie','Il progetto finale del corso avanzato.',`<p class="txt">Tre quadri sullo stesso tema, scelti e dipinti da te. Una serie dice chi sei più di un quadro solo.</p><ol><li>Scegli un tema che ti sta a cuore: il tuo giardino, la cucina, un posto di famiglia, tre fiori di stagione.</li><li>Decidi che cosa li tiene insieme: gli stessi tre colori, la stessa misura, la stessa luce.</li><li>Fai i tre bozzetti insieme, su un foglio solo, prima di dipingere.</li><li>Dipingili uno alla volta, senza fretta. Anche in un mese.</li><li>Mettili vicini, firmali e falli vedere a qualcuno.</li></ol><div class="note"><b>Per appenderli</b><p>Una cornice con il vetro e un cartoncino attorno, lontano dal sole diretto: l'acquerello con la luce forte sbiadisce.</p></div>${mark('serie')}${has('done','serie')?'<div class="note"><b>Complimenti</b><p>Hai finito tutti e due i corsi.</p><a class="big" href="#avanzato">Torna al corso avanzato</a></div>':''}`,S[16][3]];
  if((m=h.match(/^a-(\d+)$/))&&AI[m[1]-1]){const a=AI[m[1]-1];return[a[0],'',`<h3>Perché succede</h3><p class="txt">${a[1]}</p><h3>Che cosa puoi fare adesso</h3><p class="txt">${a[2]}</p><h3>La prossima volta</h3><p class="txt">${a[3]}</p><h3>Le lezioni che aiutano</h3>${rows(a[4])}`,S[6][3]]}
+ if((m=h.match(/^s-(\d+)$/))&&X[m[1]-1]){const x=X[m[1]-1];return[x[0],'Dalle più semplici alle più impegnative.',`<p class="soft" style="margin-top:16px">Quelle con il numero fanno parte dei corsi: dopo il video trovi anche l'esercizio.</p>`+rows(x[1],1)]}
  if(h==='t-serve')return['Cosa ti serve','Per cominciare basta poco. Tocca quello che hai già.',KIT.map(g=>`<h3>${g[0]}</h3>${g[1].map(k=>`<label class="kit"><input type="checkbox" data-k="${k[0]}"${has('kit',k[0])?' checked':''}><span><b>${k[0]}</b><span class="n">${k[1]}</span></span></label>`).join('')}`).join('')+'<a class="big" href="#t-1">Vai alla prima tappa</a>',S[0][3]];
  return null};
-const TAB=['tecniche','avanzato','aiuto'],home=h=>/^[tl]-1[1-9]|^p-serie/.test(h)?'avanzato':UP[h[0]],UP={t:'tecniche',l:'tecniche',p:'tecniche',a:'aiuto'};const pos={};let here='';
+const TAB=['tecniche','avanzato','aiuto','altro'],home=h=>/^[tl]-1[1-9]|^p-serie/.test(h)?'avanzato':UP[h[0]],UP={t:'tecniche',l:'tecniche',p:'tecniche',s:'altro',a:'aiuto'};const pos={};let here='';
 const draw=()=>{let h=location.hash.slice(1)||'tecniche';let p=PAGES[h]?.()||page(h);if(!p){h='tecniche';p=PAGES[h]()}
  const sub=!TAB.includes(h),tab=h[1]==='-'?home(h):sub?'tecniche':h;
  $('h').textContent=p[0];$('hp').textContent=p[1];$('hp').hidden=!p[1];$('back').hidden=!sub;$('page').innerHTML=p[2];
